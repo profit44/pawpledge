@@ -139,3 +139,9 @@ th { color: var(--muted); font-weight: 700; background: #FBF9F6; }
   .site-header, .sim-banner, .site-footer, .no-print, .nav { display: none !important; }
   body { background: #fff; }
 }
+
+/* Mobile: wrap navigation so every page is visible without hidden horizontal scrolling */
+@media (max-width: 640px) {
+  .nav { flex-wrap: wrap; overflow-x: visible; row-gap: 4px; }
+  .nav a { font-size: 13px; padding: 5px 10px; }
+}

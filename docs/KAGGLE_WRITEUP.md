@@ -1,6 +1,8 @@
 # PawPledge: Sponsor the Shelter Pets Who Wait the Longest
 
-**Live app:** https://pawpledge-two.vercel.app · **Code:** https://github.com/profit44/pawpledge · **Notebook:** KAGGLE_NOTEBOOK_LINK
+**Live app:** https://pawpledge-two.vercel.app · **Code:** https://github.com/profit44/pawpledge · **Notebook:** KAGGLE_NOTEBOOK_LINK · **Demo video (2:26):** DEMO_VIDEO_LINK
+
+![PawPledge cover](media/cover.png)
 
 ## 1. Problem and product
 
@@ -11,6 +13,9 @@ About 27.2% of the 14,652 starter adoption profiles were not adopted within 100 
 3. **Photo Coach and Adoption Page Builder (premium feature).** Any uploaded photo is checked on the device for sharpness, exposure, contrast and framing. Rescuers then build a shareable adoption card and a printable care card, with an optional simulated RM 9 Premium Rescue Pack.
 
 All machine learning runs in the browser. There is no inference server, no paid API, and photos never leave the device.
+
+![Sponsor a Long-Waiter queue ranked by predicted long-wait risk](media/screenshots/01_home.png)
+![Pledge Paws rejects an exact photo replay](media/screenshots/04_pledge_replay.png)
 
 ## 2. Who pays and how money reaches shelters
 
@@ -43,6 +48,8 @@ In practice, 71.7% of the animals in the model's top risk decile really did wait
 
 **Photo Coach.** A ridge model on the 12 Pawpularity attributes is honest about its limits: its 5-fold RMSE is about 20.6, no better than predicting the mean. Only the **Blur** flag is statistically significant. The coach therefore relies on measured pixel diagnostics, using Laplacian variance for blur, and uses the attribute model only for directional tips.
 
+![Photo Coach flags a blurry photo and the Adoption Page Builder shows the care card](media/screenshots/06_photo_coach.png)
+
 **Anti-bot validation.** The scorer combines six signals: exact dHash replay, near-duplicate replay (Hamming distance of 6 or less), bursts, timing regularity, a daily cap, and session anomalies. It was tuned on 2,000 synthetic device histories and tested on 2,000 different ones. The held-out results are F1 0.980, ROC AUC 0.988 and a 1.0% false-positive rate on humans. The synthetic near-replay bots were caught 94.7% of the time. Judges can replay exact, cropped near-duplicate and burst attacks live in the app. The TypeScript scorer matches the Python version exactly on 300 random histories.
 
 ## 4. Operating cost and margin
@@ -54,6 +61,8 @@ The production build was measured in headless Chrome over gzip. A cold first vis
 | Low | $55.20 | **$0.00** (0.63 GB transfer) | $0.38 |
 | Base | $277.50 | **$0.00** (0.63 GB transfer) | $1.13 |
 | High | $866.00 | **$0.00** (0.64 GB transfer) | $2.25 |
+
+![Rescuer Dashboard with the transparent simulated ledger](media/screenshots/07_dashboard.png)
 
 At base usage, the free tier's 100 GB monthly transfer would last until roughly 158,000 MAU, so hosting costs $0 within that range. For comparison, the API option would need fewer than one paid pledge per 1,000 MAU to cover its cost. Browser inference removes that cost entirely and keeps photos private. Funding figures are scenario assumptions, not observed revenue.
 

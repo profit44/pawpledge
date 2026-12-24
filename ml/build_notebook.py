@@ -26,7 +26,7 @@ def code(s):
 md('''
 # PawPledge - Modeling & Validation (PetFinder.my - AI Fur Good)
 
-**PawPledge** is a digital fundraising companion: supporters "pledge" daily care actions (photo check-ins, walks, shares) for shelter pets that the data says are most likely to **wait a long time for adoption**, and sponsors match verified pledges. This notebook documents and validates the data science behind it.
+**PawPledge** is a digital fundraising app for shelter pets that the data says are most likely to **wait a long time for adoption**. Sponsors pledge to named long-waiters from a risk-ranked queue. Pet owners log daily care for their own pets with a fresh photo; each verified log unlocks a simulated sponsor match for the highest-risk shelter pet, and an on-device anti-bot scorer rejects replayed or automated logs. This notebook documents and validates the data science behind the live app ([pawpledge-two.vercel.app](https://pawpledge-two.vercel.app), code: [github.com/profit44/pawpledge](https://github.com/profit44/pawpledge)).
 
 | Model | Purpose in the product | Data |
 |---|---|---|
@@ -40,7 +40,8 @@ md('''
 ''')
 
 code('''
-import os, sys, json, gzip, glob, time, shutil, platform
+import os, sys, json, gzip, glob, time, shutil, platform, warnings
+warnings.filterwarnings("ignore")  # keep the notebook output focused on results
 import numpy as np, pandas as pd
 import matplotlib.pyplot as plt
 from IPython.display import display, Markdown, Image

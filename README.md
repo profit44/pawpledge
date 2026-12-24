@@ -1,9 +1,13 @@
 # PawPledge
 
+![PawPledge cover](docs/media/cover.png)
+
 PawPledge is a browser-ML fundraising app for the shelter pets that wait the longest. It was built for the Kaggle competition **PetFinder.my – AI Fur Good**.
 
 **Live demo:** https://pawpledge-two.vercel.app
 **Kaggle Notebook:** KAGGLE_NOTEBOOK_LINK
+**Demo video (2:26, narrated, captioned):** [docs/media/pawpledge-demo.mp4](docs/media/pawpledge-demo.mp4)
+**Screenshots:** [docs/media/screenshots](docs/media/screenshots)
 **Writeup draft:** [docs/KAGGLE_WRITEUP.md](docs/KAGGLE_WRITEUP.md)
 
 > All payments, pledges and sponsor matches in the demo are **SIMULATED**. The sponsor names (KopiKucing Roasters, Selangor Vet Care Fund, Bintang Pet Foods) are invented, and no real brand logos are used.

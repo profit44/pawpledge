@@ -1,0 +1,54 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1280
+PlayResY: 720
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Sub,Noto Sans,26,&H00FFFFFF,&H00FFFFFF,&H00000000,&HA0000000,-1,0,0,0,100,100,0,0,3,8,0,2,60,60,18,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.50,0:00:04.28,Sub,,0,0,0,,PawPledge helps shelter pets that wait more than one hundred days for a
+Dialogue: 0,0:00:04.28,0:00:07.48,Sub,,0,0,0,,home. This is the live app, running entirely in the browser.
+Dialogue: 0,0:00:07.78,0:00:10.66,Sub,,0,0,0,,The Sponsor a Long-Waiter queue scores fifty real,
+Dialogue: 0,0:00:10.66,0:00:13.54,Sub,,0,0,0,,attributed PetFinder dot my starter profiles live,
+Dialogue: 0,0:00:13.54,0:00:17.75,Sub,,0,0,0,,and ranks them by predicted long-wait risk, with the top risk drivers for
+Dialogue: 0,0:00:17.75,0:00:18.27,Sub,,0,0,0,,each pet.
+Dialogue: 0,0:00:18.57,0:00:22.39,Sub,,0,0,0,,Now I enter a fresh profile: a senior mixed-breed dog in Melaka,
+Dialogue: 0,0:00:22.39,0:00:24.71,Sub,,0,0,0,,with one photo and a short description.
+Dialogue: 0,0:00:25.02,0:00:29.29,Sub,,0,0,0,,The LightGBM model re-scores it instantly, and the what-if simulator shows
+Dialogue: 0,0:00:29.29,0:00:33.56,Sub,,0,0,0,,which profile changes lower the risk. Applying one updates the score right
+Dialogue: 0,0:00:33.56,0:00:33.85,Sub,,0,0,0,,away.
+Dialogue: 0,0:00:34.15,0:00:37.08,Sub,,0,0,0,,The whole interface also switches to Bahasa Melayu,
+Dialogue: 0,0:00:37.08,0:00:38.23,Sub,,0,0,0,,and back to English.
+Dialogue: 0,0:00:38.53,0:00:42.15,Sub,,0,0,0,,Pledge Paws lets pet owners log daily care with a fresh photo,
+Dialogue: 0,0:00:42.15,0:00:44.60,Sub,,0,0,0,,analysed on the device and never uploaded.
+Dialogue: 0,0:00:44.90,0:00:48.12,Sub,,0,0,0,,I submit a fresh, sharp care photo. It is verified,
+Dialogue: 0,0:00:48.12,0:00:52.59,Sub,,0,0,0,,and a simulated two-ringgit sponsor match is routed to the highest-risk
+Dialogue: 0,0:00:52.59,0:00:53.35,Sub,,0,0,0,,shelter pet.
+Dialogue: 0,0:00:53.65,0:00:58.26,Sub,,0,0,0,,Now the judge Bot-Stress Tester. An Exact Replay attack resubmits the same
+Dialogue: 0,0:00:58.26,0:01:02.80,Sub,,0,0,0,,photo. The sixty-four-bit dHash matches exactly, the risk rises above the
+Dialogue: 0,0:01:02.80,0:01:04.67,Sub,,0,0,0,,threshold, and it is rejected.
+Dialogue: 0,0:01:04.96,0:01:09.37,Sub,,0,0,0,,A Burst-Farm bot posts six logs in two minutes, and it is rejected too,
+Dialogue: 0,0:01:09.37,0:01:11.92,Sub,,0,0,0,,with its real dHash and risk score shown.
+Dialogue: 0,0:01:12.22,0:01:15.89,Sub,,0,0,0,,On synthetic device histories, the honest human logger passes,
+Dialogue: 0,0:01:15.89,0:01:18.44,Sub,,0,0,0,,while the replay and cron bots are flagged.
+Dialogue: 0,0:01:18.74,0:01:22.37,Sub,,0,0,0,,Photo Coach runs real Canvas diagnostics in the browser:
+Dialogue: 0,0:01:22.37,0:01:24.64,Sub,,0,0,0,,sharpness, brightness, and framing.
+Dialogue: 0,0:01:24.94,0:01:28.52,Sub,,0,0,0,,The sharp demo passes. The blurry demo is flagged,
+Dialogue: 0,0:01:28.52,0:01:30.53,Sub,,0,0,0,,with concrete retake advice.
+Dialogue: 0,0:01:30.84,0:01:35.17,Sub,,0,0,0,,The Adoption Page Builder turns the listing into a printable pet care card
+Dialogue: 0,0:01:35.17,0:01:35.93,Sub,,0,0,0,,for rescuers.
+Dialogue: 0,0:01:36.22,0:01:40.31,Sub,,0,0,0,,The Rescuer Dashboard shows the transparent, simulated ledger:
+Dialogue: 0,0:01:40.31,0:01:43.54,Sub,,0,0,0,,sponsor pledges and Pledge Paws matches, per pet.
+Dialogue: 0,0:01:43.84,0:01:48.40,Sub,,0,0,0,,Model Benchmarks. In five-fold cross-validation on fourteen thousand six
+Dialogue: 0,0:01:48.40,0:01:53.10,Sub,,0,0,0,,hundred fifty-two profiles, the long-wait model reaches ROC AUC zero point
+Dialogue: 0,0:01:53.10,0:01:57.66,Sub,,0,0,0,,seven nine eight, and a two point six four times lift in the top decile.
+Dialogue: 0,0:01:57.97,0:02:02.81,Sub,,0,0,0,,We report the Photo Coach finding honestly: the Pawpularity attributes barely
+Dialogue: 0,0:02:02.81,0:02:07.28,Sub,,0,0,0,,predict photo scores. The anti-bot benchmark reaches F1 zero point nine
+Dialogue: 0,0:02:07.28,0:02:08.22,Sub,,0,0,0,,eight zero one.
+Dialogue: 0,0:02:08.52,0:02:12.55,Sub,,0,0,0,,Because every model runs in the browser, server inference costs zero dollars
+Dialogue: 0,0:02:12.55,0:02:16.43,Sub,,0,0,0,,per thousand monthly users, and a six hundred fourteen kilobyte cold load
+Dialogue: 0,0:02:16.43,0:02:20.09,Sub,,0,0,0,,covers about one hundred fifty-eight thousand users on the free tier.
+Dialogue: 0,0:02:20.38,0:02:23.57,Sub,,0,0,0,,PawPledge: sponsor the pets who wait the longest.
