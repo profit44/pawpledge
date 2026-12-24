@@ -2,8 +2,8 @@
  "measured": {
   "artifact_sizes": {
    "long_wait_model.json": {
-    "bytes": 1300122,
-    "gzip_bytes": 385404
+    "bytes": 1804632,
+    "gzip_bytes": 587863
    },
    "photo_coach_model.json": {
     "bytes": 12966,
@@ -14,13 +14,13 @@
     "gzip_bytes": 1433
    },
    "sample_pets.json": {
-    "bytes": 43720,
-    "gzip_bytes": 11272
+    "bytes": 43772,
+    "gzip_bytes": 11264
    }
   },
   "latency": {
-   "reference_python_end_to_end_ms_per_profile": 0.7520006933433857,
-   "reference_python_tree_eval_ms_per_profile": 0.2863851033422785,
+   "reference_python_end_to_end_ms_per_profile": 0.8932874533396292,
+   "reference_python_tree_eval_ms_per_profile": 0.4252429633440139,
    "n_profiles_timed": 300,
    "note": "Single-thread CPython reference evaluator incl. TF-IDF/SVD feature building; a browser JS engine is typically faster than CPython, but browser latency must be measured in Phase 2."
   }
@@ -83,28 +83,28 @@
  },
  "architecture_a_static_browser_ml": {
   "low": {
-   "transfer_gb_per_1000_mau": 0.652993,
+   "transfer_gb_per_1000_mau": 0.855444,
    "vercel_hobby_included_gb": 100,
-   "share_of_vercel_hobby_transfer": 0.006529930000000001,
+   "share_of_vercel_hobby_transfer": 0.00855444,
    "monthly_hosting_cost_usd": 0.0,
    "server_inference_cost_usd": 0.0,
-   "client_cpu_ms_per_prediction_reference": 0.7520006933433857
+   "client_cpu_ms_per_prediction_reference": 0.8932874533396292
   },
   "base": {
-   "transfer_gb_per_1000_mau": 0.655041,
+   "transfer_gb_per_1000_mau": 0.857492,
    "vercel_hobby_included_gb": 100,
-   "share_of_vercel_hobby_transfer": 0.0065504099999999996,
+   "share_of_vercel_hobby_transfer": 0.00857492,
    "monthly_hosting_cost_usd": 0.0,
    "server_inference_cost_usd": 0.0,
-   "client_cpu_ms_per_prediction_reference": 0.7520006933433857
+   "client_cpu_ms_per_prediction_reference": 0.8932874533396292
   },
   "high": {
-   "transfer_gb_per_1000_mau": 0.659137,
+   "transfer_gb_per_1000_mau": 0.861588,
    "vercel_hobby_included_gb": 100,
-   "share_of_vercel_hobby_transfer": 0.00659137,
+   "share_of_vercel_hobby_transfer": 0.00861588,
    "monthly_hosting_cost_usd": 0.0,
    "server_inference_cost_usd": 0.0,
-   "client_cpu_ms_per_prediction_reference": 0.7520006933433857
+   "client_cpu_ms_per_prediction_reference": 0.8932874533396292
   }
  },
  "architecture_b_api_vlm": {
@@ -302,58 +302,58 @@
  },
  "hosting_break_even": {
   "vercel_hobby_transfer_limit_gb": 100,
-  "base_transfer_bytes_per_mau": 655041,
-  "mau_until_vercel_hobby_transfer_exceeded": 152662.19977070138,
+  "base_transfer_bytes_per_mau": 857492,
+  "mau_until_vercel_hobby_transfer_exceeded": 116619.16379394793,
   "cloudflare_pages_free": "static asset bandwidth free/unlimited per Cloudflare Pages docs"
  },
  "phase2_measured_bundle": {
-  "first_visit_transfer_gz_bytes": 628690,
-  "measured_at": "2026-12-24T02:33:43.848Z",
-  "note": "app shell + prefetch 221.6 KB + long-wait model 381.1 KB + starter profiles 11.3 KB (gzip on the wire)"
+  "first_visit_transfer_gz_bytes": 829856,
+  "measured_at": "2026-12-24T05:55:31.893Z",
+  "note": "app shell + prefetch 221.8 KB + long-wait model 577.4 KB + starter profiles 11.2 KB (gzip on the wire)"
  },
  "phase2_measured": {
-  "measured_at": "2026-12-24T02:33:43.848Z",
+  "measured_at": "2026-12-24T05:55:31.893Z",
   "method": "Headless Chrome (CDP encodedDataLength) loading the Next.js static export served with gzip; cold cache, includes Next.js link prefetch of other routes.",
-  "first_visit_transfer_gz_bytes": 628690,
-  "long_wait_model_wire_bytes": 390281,
-  "sample_pets_wire_bytes": 11525,
-  "app_shell_and_prefetch_wire_bytes": 226884,
+  "first_visit_transfer_gz_bytes": 829856,
+  "long_wait_model_wire_bytes": 591264,
+  "sample_pets_wire_bytes": 11515,
+  "app_shell_and_prefetch_wire_bytes": 227077,
   "phase1_app_shell_assumption_bytes": 250000,
   "per_route_first_visit_wire_bytes": {
-   "/": 628690,
-   "/pledge-paws/": 634296,
-   "/photo-coach/": 231007,
-   "/dashboard/": 628227,
-   "/benchmarks/": 1645759
+   "/": 829856,
+   "/pledge-paws/": 835517,
+   "/photo-coach/": 231198,
+   "/dashboard/": 829394,
+   "/benchmarks/": 1846868
   },
   "note": "Cold first visit of the home route of the Next.js static export, gzip on the wire, including Next.js prefetch of the other routes."
  },
  "architecture_a_static_browser_ml_phase2_measured": {
   "low": {
-   "transfer_gb_per_1000_mau": 0.629714,
+   "transfer_gb_per_1000_mau": 0.83088,
    "vercel_hobby_included_gb": 100,
-   "share_of_vercel_hobby_transfer": 0.00629714,
+   "share_of_vercel_hobby_transfer": 0.0083088,
    "monthly_hosting_cost_usd": 0.0,
    "server_inference_cost_usd": 0.0
   },
   "base": {
-   "transfer_gb_per_1000_mau": 0.631762,
+   "transfer_gb_per_1000_mau": 0.832928,
    "vercel_hobby_included_gb": 100,
-   "share_of_vercel_hobby_transfer": 0.00631762,
+   "share_of_vercel_hobby_transfer": 0.00832928,
    "monthly_hosting_cost_usd": 0.0,
    "server_inference_cost_usd": 0.0
   },
   "high": {
-   "transfer_gb_per_1000_mau": 0.635858,
+   "transfer_gb_per_1000_mau": 0.837024,
    "vercel_hobby_included_gb": 100,
-   "share_of_vercel_hobby_transfer": 0.00635858,
+   "share_of_vercel_hobby_transfer": 0.00837024,
    "monthly_hosting_cost_usd": 0.0,
    "server_inference_cost_usd": 0.0
   }
  },
  "hosting_break_even_phase2_measured": {
   "vercel_hobby_transfer_limit_gb": 100,
-  "base_transfer_bytes_per_mau": 631762,
-  "mau_until_vercel_hobby_transfer_exceeded": 158287.45635223392
+  "base_transfer_bytes_per_mau": 832928,
+  "mau_until_vercel_hobby_transfer_exceeded": 120058.39640401091
  }
 }

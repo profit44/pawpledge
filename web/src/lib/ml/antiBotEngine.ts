@@ -129,7 +129,17 @@ export function scoreSubmission(history: CareEvent[], candidate: CareEvent, cfg:
   let idx = -1;
   const sorted = [...all].sort((a, b) => a.t - b.t);
   for (let i = sorted.length - 1; i >= 0; i--) if (sorted[i] === candidate) { idx = i; break; }
-  return { event: hs.events[idx], history: hs };
+  const event: EventScore = { ...hs.events[idx], signals: { ...hs.events[idx].signals } };
+  // Submission-level rule: the FIRST exact replay (identical 64-bit dHash to an earlier photo of this
+  // device within the replay window) is rejected immediately, so a replayed photo never earns a
+  // sponsor match. Device-level scoring (scoreHistory) is unchanged: it still needs repeated
+  // duplicates before a device is labelled a bot, so one honest re-share does not flag the logger.
+  if (event.minHamming === 0) {
+    event.signals.replay_exact = 1;
+    event.risk = Math.max(event.risk, cfg.weights.replay_exact);
+    event.flagged = true;
+  }
+  return { event, history: hs };
 }
 
 export const SIGNAL_LABELS: Record<SignalKey, { en: string; ms: string }> = {

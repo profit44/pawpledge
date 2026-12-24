@@ -87,8 +87,10 @@ def score_history(events: List[Event], cfg: Dict = DEFAULT_CONFIG) -> Dict:
     fired = {k: 0 for k in w}
     exact_repeats = 0
     near_repeats = 0
+    per_event = []
     for i, e in enumerate(ev):
         sig = {k: 0.0 for k in w}
+        dmin = None
         # 1. replay (history-level counts)
         win = [r for r in ev[:i] if e.t - r.t <= cfg["replay_window_hours"] * 3600]
         if win:
@@ -127,7 +129,27 @@ def score_history(events: List[Event], cfg: Dict = DEFAULT_CONFIG) -> Dict:
         for k in w:
             fired[k] += int(sig[k] > 0)
         max_risk = max(max_risk, float(risk))
-    return {"risk": max_risk, "signals_fired": fired, "n_events": len(ev)}
+        per_event.append({"index": i, "t": e.t, "risk": float(risk), "flagged": bool(risk >= cfg["flag_threshold"]),
+                          "signals": sig, "min_hamming": dmin, "event": e})
+    return {"risk": max_risk, "signals_fired": fired, "n_events": len(ev), "events": per_event}
+
+
+def score_submission(history: List[Event], candidate: Event, cfg: Dict = DEFAULT_CONFIG) -> Dict:
+    """Score a candidate new submission appended to a device history (mirrors TS scoreSubmission).
+
+    Submission-level rule: the FIRST exact replay (dHash identical to an earlier photo of this device
+    within the replay window) is rejected immediately. Device-level scoring (score_history) is unchanged.
+    """
+    all_ev = list(history) + [candidate]
+    hs_events = score_history(all_ev, cfg)["events"]
+    idx = max(i for i, pe in enumerate(hs_events) if pe["event"] is candidate)
+    ev = {k: v for k, v in hs_events[idx].items() if k != "event"}
+    ev["signals"] = dict(ev["signals"])
+    if ev["min_hamming"] == 0:
+        ev["signals"]["replay_exact"] = 1.0
+        ev["risk"] = max(ev["risk"], cfg["weights"]["replay_exact"])
+        ev["flagged"] = True
+    return ev
 
 
 # ---------------------------------------------------------------- synthetic benchmark

@@ -126,7 +126,7 @@ Compared models:
 1. **Base-rate** (predict training-fold prevalence)
 2. **Regularized logistic regression** on one-hot categoricals + scaled numerics + description length
 3. **Tabular LightGBM** (raw attributes, train-fold ordinal codes, description length)
-4. **Upgraded LightGBM + text**: domain features (description richness, photo/video per pet, age bin, mixed/purebred flags, vaccination/deworming/sterilisation completeness, health, fee tier, group size, state/breed/colour frequencies) + 48 TF-IDF/SVD components of `Description`. SVD components are stored with 8-bit per-component quantization; the quantized matrix is what the model is trained on and what the browser evaluates. Fixed 400 rounds.
+4. **Upgraded LightGBM + text**: domain features (description richness, photo/video per pet, age bin, mixed/purebred flags, vaccination/deworming/sterilisation completeness, health, fee tier, group size, state/breed/colour frequencies) + 48 TF-IDF/SVD components of `Description`. SVD components are stored with 8-bit per-component quantization; the quantized matrix is what the model is trained on and what the browser evaluates. Fixed 400 rounds, up to 63 leaves per tree.
    Probability calibration: Platt and isotonic fitted on inner 3-fold OOF predictions; the method with lower inner Brier is selected (per fold).
 ''')
 code('''
@@ -227,7 +227,7 @@ md('''
 
 md('''
 ## 4. Model 3 - Anti-bot & abuse filtering (SYNTHETIC benchmark)
-Deterministic multi-signal scorer: perceptual dHash replay (history-level exact / near-duplicate repeat counts and fractions), burst velocity, inter-arrival regularity, daily cap and session anomaly, combined with noisy-OR.
+Deterministic multi-signal scorer: perceptual dHash replay (history-level exact / near-duplicate repeat counts and fractions), burst velocity, inter-arrival regularity, daily cap and session anomaly, combined with noisy-OR. At submission level, the first exact replay (dHash identical to an earlier photo of the same device) is rejected immediately; device-level labelling still requires repeated duplicates.
 
 The benchmark is **synthetic**: 2,000 simulated 14-day device histories per split - 70% human care loggers (circadian timing, skipped days, occasional honest re-share of an own photo) and 7.5% each of exact-replay bots, cropped/brightness-jittered near-replay bots, burst farms and periodic cron bots. The operating threshold is selected on a development seed and all reported metrics come from an independent held-out seed.
 ''')

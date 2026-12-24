@@ -29,18 +29,18 @@ Proposed flow: the payer pays through a licensed Malaysian payment gateway, and 
 
 ## 3. Data science and validation
 
-**Long-wait model.** The target is P(AdoptionSpeed = 4), meaning not adopted within 100 days. The model is a 400-tree LightGBM on 114 features: tabular fields, description statistics, and 48 TF-IDF plus truncated-SVD components from the description text, with the SVD stored at 8 bits. Isotonic calibration was selected over Platt scaling by out-of-fold Brier score. We used stratified 5-fold cross-validation and compared against a majority baseline, logistic regression and tabular-only LightGBM.
+**Long-wait model.** The target is P(AdoptionSpeed = 4), meaning not adopted within 100 days. The model is a 400-tree LightGBM (up to 63 leaves per tree) on 114 features: tabular fields, description statistics, and 48 TF-IDF plus truncated-SVD components from the description text, with the SVD stored at 8 bits. Isotonic calibration was selected over Platt scaling by out-of-fold Brier score. We used stratified 5-fold cross-validation and compared against a majority baseline, logistic regression and tabular-only LightGBM.
 
 | Model | ROC AUC | PR AUC | Brier | Top-10% lift |
 |---|---|---|---|---|
 | Majority baseline | 0.500 | 0.272 | 0.198 | 0.99x |
 | Logistic regression | 0.745 | 0.514 | 0.168 | 2.28x |
 | LightGBM, tabular only | 0.770 | 0.560 | 0.161 | 2.45x |
-| **PawPledge (text plus calibration)** | **0.798** | **0.604** | **0.152** | **2.64x** |
+| **PawPledge (text plus calibration)** | **0.803** | **0.615** | **0.150** | **2.68x** |
 
-In practice, 71.7% of the animals in the model's top risk decile really did wait more than 100 days, compared with a 27.2% base rate. The text features carry 54.8% of the total split gain.
+In practice, 73.0% of the animals in the model's top risk decile really did wait more than 100 days, compared with a 27.2% base rate. The text features carry 62.6% of the total split gain. The raw score before calibration reaches ROC AUC 0.804 and a 2.72x lift.
 
-**Error analysis.** Dogs are ranked better than cats (AUC 0.824 vs 0.763). Calibration gaps stay within about 1.5 points across age groups. By state, Selangor (n = 8,522, gap +0.006) and Kuala Lumpur (n = 3,750, gap +0.005) are well calibrated. Johor is over-predicted by 4 points, and Pulau Pinang is under-predicted by 4 points. Sabah (n = 22), Sarawak (n = 13), Labuan (n = 3) and Kelantan (n = 14) are too small for reliable estimates.
+**Error analysis.** Dogs are ranked better than cats (AUC 0.830 vs 0.766). Calibration gaps stay within about 1.5 points across age groups. By state, Selangor (n = 8,522, gap +0.011) and Kuala Lumpur (n = 3,750, gap +0.008) are well calibrated. Johor is over-predicted by 4 points, and Pulau Pinang is under-predicted by 3 points. Sabah (n = 22), Sarawak (n = 13), Labuan (n = 3) and Kelantan (n = 14) are too small for reliable estimates.
 
 **What-if simulator.** Each suggestion edits the profile and re-scores it with the same model, so the change shown is the exact model difference. These are associations, not proven causal effects.
 
@@ -50,21 +50,21 @@ In practice, 71.7% of the animals in the model's top risk decile really did wait
 
 ![Photo Coach flags a blurry photo and the Adoption Page Builder shows the care card](media/screenshots/06_photo_coach.png)
 
-**Anti-bot validation.** The scorer combines six signals: exact dHash replay, near-duplicate replay (Hamming distance of 6 or less), bursts, timing regularity, a daily cap, and session anomalies. It was tuned on 2,000 synthetic device histories and tested on 2,000 different ones. The held-out results are F1 0.980, ROC AUC 0.988 and a 1.0% false-positive rate on humans. The synthetic near-replay bots were caught 94.7% of the time. Judges can replay exact, cropped near-duplicate and burst attacks live in the app. The TypeScript scorer matches the Python version exactly on 300 random histories.
+**Anti-bot validation.** The scorer combines six signals: exact dHash replay, near-duplicate replay (Hamming distance of 6 or less), bursts, timing regularity, a daily cap, and session anomalies. It was tuned on 2,000 synthetic device histories and tested on 2,000 different ones. The held-out results are F1 0.980, ROC AUC 0.988 and a 1.0% false-positive rate on humans. The synthetic near-replay bots were caught 94.7% of the time. At submission level the rule is stricter: the very first exact replay, whose 64-bit dHash is identical to an earlier photo from the same device, is rejected straight away, while device-level labelling still needs repeated duplicates so one honest re-share does not flag the logger. Judges can try exact, cropped near-duplicate and burst attacks live in the app. The TypeScript scorer matches the Python version exactly on 300 random histories and on 300 submission cases.
 
 ## 4. Operating cost and margin
 
-The production build was measured in headless Chrome over gzip. A cold first visit to the home page transfers **614 KB**, made up of a 222 KB app shell including route prefetching, the 381 KB model and 11 KB of starter profiles. Later sessions only revalidate, which we assume costs about 1 KB.
+The production build was measured in headless Chrome over gzip. A cold first visit to the home page transfers **810 KB**, made up of a 222 KB app shell including route prefetching, the 577 KB model and 11 KB of starter profiles. Later sessions only revalidate, which we assume costs about 1 KB.
 
 | Scenario per 1,000 MAU | Net funds (assumed) | PawPledge hosting plus inference | API alternative (cheapest listed) |
 |---|---|---|---|
-| Low | $55.20 | **$0.00** (0.63 GB transfer) | $0.38 |
-| Base | $277.50 | **$0.00** (0.63 GB transfer) | $1.13 |
-| High | $866.00 | **$0.00** (0.64 GB transfer) | $2.25 |
+| Low | $55.20 | **$0.00** (0.83 GB transfer) | $0.38 |
+| Base | $277.50 | **$0.00** (0.83 GB transfer) | $1.13 |
+| High | $866.00 | **$0.00** (0.84 GB transfer) | $2.25 |
 
 ![Rescuer Dashboard with the transparent simulated ledger](media/screenshots/07_dashboard.png)
 
-At base usage, the free tier's 100 GB monthly transfer would last until roughly 158,000 MAU, so hosting costs $0 within that range. For comparison, the API option would need fewer than one paid pledge per 1,000 MAU to cover its cost. Browser inference removes that cost entirely and keeps photos private. Funding figures are scenario assumptions, not observed revenue.
+At base usage, the free tier's 100 GB monthly transfer would last until roughly 120,000 MAU, so hosting costs $0 within that range. For comparison, the API option would need fewer than one paid pledge per 1,000 MAU to cover its cost. Browser inference removes that cost entirely and keeps photos private. Funding figures are scenario assumptions, not observed revenue.
 
 ## 5. Compliance and data
 
