@@ -6,7 +6,7 @@ PawPledge is a browser-ML fundraising app for the shelter pets that wait the lon
 
 **Live demo:** https://pawpledge-two.vercel.app
 **Kaggle Notebook:** KAGGLE_NOTEBOOK_LINK
-**Demo video (2:26, narrated, captioned):** [docs/media/pawpledge-demo.mp4](docs/media/pawpledge-demo.mp4)
+**Demo video (2:30, narrated, captioned):** [docs/media/pawpledge-demo.mp4](docs/media/pawpledge-demo.mp4)
 **Screenshots:** [docs/media/screenshots](docs/media/screenshots)
 **Writeup draft:** [docs/KAGGLE_WRITEUP.md](docs/KAGGLE_WRITEUP.md)
 

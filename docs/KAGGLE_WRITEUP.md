@@ -1,6 +1,6 @@
 # PawPledge: Sponsor the Shelter Pets Who Wait the Longest
 
-**Live app:** https://pawpledge-two.vercel.app · **Code:** https://github.com/profit44/pawpledge · **Notebook:** KAGGLE_NOTEBOOK_LINK · **Demo video (2:26):** DEMO_VIDEO_LINK
+**Live app:** https://pawpledge-two.vercel.app · **Code:** https://github.com/profit44/pawpledge · **Notebook:** KAGGLE_NOTEBOOK_LINK · **Demo video (2:30):** DEMO_VIDEO_LINK
 
 ![PawPledge cover](media/cover.png)
 
