@@ -1,0 +1,425 @@
+{
+ "model_name": "PawPledge Photo Coach (Ridge on 12 Pawpularity photo-composition attributes)",
+ "training_rows": 9912,
+ "attributes": [
+  "Subject Focus",
+  "Eyes",
+  "Face",
+  "Near",
+  "Action",
+  "Accessory",
+  "Group",
+  "Collage",
+  "Human",
+  "Occlusion",
+  "Info",
+  "Blur"
+ ],
+ "intercept": 37.38900870904942,
+ "coefficients": {
+  "Subject Focus": -1.0872822382439074,
+  "Eyes": -2.38790839322391,
+  "Face": 2.3539557118750145,
+  "Near": 0.45713576622213487,
+  "Action": -0.2797481817676647,
+  "Accessory": 1.190297491430756,
+  "Group": 1.2056798368065378,
+  "Collage": 0.3766116647490371,
+  "Human": 0.35889448705331567,
+  "Occlusion": -0.06383024268776374,
+  "Info": -0.6932054971054509,
+  "Blur": -3.6285534178720296
+ },
+ "ols_coefficients_reference": {
+  "Subject Focus": -1.1258459260799467,
+  "Eyes": -2.4800961811024584,
+  "Face": 2.450139232737347,
+  "Near": 0.46844535023529527,
+  "Action": -0.3088989006777539,
+  "Accessory": 1.2110104840759317,
+  "Group": 1.219997965351508,
+  "Collage": 0.39700324596691644,
+  "Human": 0.36362688644964297,
+  "Occlusion": -0.0662737254873522,
+  "Info": -0.7155351322550634,
+  "Blur": -3.7536460768741335
+ },
+ "ridge_alpha": 10.0,
+ "oof_residual_sd": 20.594095192136713,
+ "target_mean": 38.03904358353511,
+ "target_sd": 20.59095133915306,
+ "score_formula": "predicted_pawpularity = clip(intercept + sum_j coef_j * attr_j, 1, 100)",
+ "cv_summary": {
+  "mean": {
+   "pooled_oof": {
+    "rmse": 20.5919431699085,
+    "mae": 15.427284936785844,
+    "r2": -9.63388846384472e-05
+   },
+   "fold_mean": {
+    "rmse": 20.589737538151887,
+    "mae": 15.427251638881234,
+    "r2": -0.0002709835781854686
+   },
+   "fold_std": {
+    "rmse": 0.33389261784319674,
+    "mae": 0.18004089755718822,
+    "r2": 0.0002542328742733985
+   }
+  },
+  "ridge": {
+   "pooled_oof": {
+    "rmse": 20.594095646411887,
+    "mae": 15.422976910906119,
+    "r2": -0.00030543001925065205
+   },
+   "fold_mean": {
+    "rmse": 20.592163678681946,
+    "mae": 15.422941927272202,
+    "r2": -0.0005364492195126358
+   },
+   "fold_std": {
+    "rmse": 0.3120732406907587,
+    "mae": 0.18132661284723278,
+    "r2": 0.002724303346705207
+   }
+  },
+  "lightgbm": {
+   "pooled_oof": {
+    "rmse": 20.62048262592259,
+    "mae": 15.437752858934456,
+    "r2": -0.0028704320635986047
+   },
+   "fold_mean": {
+    "rmse": 20.61871787394434,
+    "mae": 15.437720970341406,
+    "r2": -0.0031376125639716256
+   },
+   "fold_std": {
+    "rmse": 0.2986070814156311,
+    "mae": 0.18194191931479242,
+    "r2": 0.003857833447851919
+   }
+  }
+ },
+ "attribute_impacts": [
+  {
+   "attribute": "Subject Focus",
+   "prevalence": 0.027643260694108152,
+   "n_with": 274,
+   "mean_pawpularity_with": 36.83576642335766,
+   "mean_pawpularity_without": 38.07325171197344,
+   "unadjusted_diff": -1.2374852886157797,
+   "unadjusted_ci95": [
+    -3.6480003498923828,
+    1.2577519149413048
+   ],
+   "adjusted_ridge_coef_mean": -1.0854341428904504,
+   "adjusted_ridge_coef_std_across_folds": 0.7194541476199731,
+   "oof_permutation_mse_increase": 0.015057997897671385
+  },
+  {
+   "attribute": "Eyes",
+   "prevalence": 0.7725988700564972,
+   "n_with": 7658,
+   "mean_pawpularity_with": 37.96435100548446,
+   "mean_pawpularity_without": 38.29281277728483,
+   "unadjusted_diff": -0.3284617718003702,
+   "unadjusted_ci95": [
+    -1.356534716263101,
+    0.6629501645662587
+   ],
+   "adjusted_ridge_coef_mean": -2.3668921986332783,
+   "adjusted_ridge_coef_std_across_folds": 0.530655879823437,
+   "oof_permutation_mse_increase": -0.055297310976723114
+  },
+  {
+   "attribute": "Face",
+   "prevalence": 0.903954802259887,
+   "n_with": 8960,
+   "mean_pawpularity_with": 38.09285714285714,
+   "mean_pawpularity_without": 37.53256302521008,
+   "unadjusted_diff": 0.5602941176470608,
+   "unadjusted_ci95": [
+    -0.9064046087184867,
+    2.069405856092433
+   ],
+   "adjusted_ridge_coef_mean": 2.3328405491645907,
+   "adjusted_ridge_coef_std_across_folds": 0.7948981710180865,
+   "oof_permutation_mse_increase": 0.8714465988394101
+  },
+  {
+   "attribute": "Near",
+   "prevalence": 0.8615819209039548,
+   "n_with": 8540,
+   "mean_pawpularity_with": 38.047306791569085,
+   "mean_pawpularity_without": 37.987609329446066,
+   "unadjusted_diff": 0.05969746212301885,
+   "unadjusted_ci95": [
+    -1.12776047889882,
+    1.1663249772977045
+   ],
+   "adjusted_ridge_coef_mean": 0.45965716051149014,
+   "adjusted_ridge_coef_std_across_folds": 0.2793635261374398,
+   "oof_permutation_mse_increase": 1.5192097382486054
+  },
+  {
+   "attribute": "Action",
+   "prevalence": 0.009987893462469734,
+   "n_with": 99,
+   "mean_pawpularity_with": 37.75757575757576,
+   "mean_pawpularity_without": 38.041883216141855,
+   "unadjusted_diff": -0.2843074585660972,
+   "unadjusted_ci95": [
+    -4.289263546501392,
+    3.9504408962755035
+   ],
+   "adjusted_ridge_coef_mean": -0.26117151464533916,
+   "adjusted_ridge_coef_std_across_folds": 0.7134169730063599,
+   "oof_permutation_mse_increase": -0.02799786809286048
+  },
+  {
+   "attribute": "Accessory",
+   "prevalence": 0.06779661016949153,
+   "n_with": 672,
+   "mean_pawpularity_with": 39.05357142857143,
+   "mean_pawpularity_without": 37.96525974025974,
+   "unadjusted_diff": 1.0883116883116912,
+   "unadjusted_ci95": [
+    -0.4716172889610434,
+    2.641187770562768
+   ],
+   "adjusted_ridge_coef_mean": 1.1842633065590966,
+   "adjusted_ridge_coef_std_across_folds": 0.42851438274982023,
+   "oof_permutation_mse_increase": 0.1871095642897876
+  },
+  {
+   "attribute": "Group",
+   "prevalence": 0.12933817594834543,
+   "n_with": 1282,
+   "mean_pawpularity_with": 38.9188767550702,
+   "mean_pawpularity_without": 37.90834298957126,
+   "unadjusted_diff": 1.0105337654989412,
+   "unadjusted_ci95": [
+    -0.15629293561082241,
+    2.267336785476052
+   ],
+   "adjusted_ridge_coef_mean": 1.2012049134367317,
+   "adjusted_ridge_coef_std_across_folds": 0.3078482161985275,
+   "oof_permutation_mse_increase": 1.7209389047928698
+  },
+  {
+   "attribute": "Collage",
+   "prevalence": 0.04963680387409201,
+   "n_with": 492,
+   "mean_pawpularity_with": 38.19512195121951,
+   "mean_pawpularity_without": 38.03089171974522,
+   "unadjusted_diff": 0.16423023147429205,
+   "unadjusted_ci95": [
+    -1.717971557661433,
+    1.974363122054788
+   ],
+   "adjusted_ridge_coef_mean": 0.3755594485411014,
+   "adjusted_ridge_coef_std_across_folds": 0.48871116190596253,
+   "oof_permutation_mse_increase": -0.16902014307670812
+  },
+  {
+   "attribute": "Human",
+   "prevalence": 0.16626311541565778,
+   "n_with": 1648,
+   "mean_pawpularity_with": 38.22269417475728,
+   "mean_pawpularity_without": 38.002420135527586,
+   "unadjusted_diff": 0.22027403922969313,
+   "unadjusted_ci95": [
+    -0.8277922019943788,
+    1.3358293428509707
+   ],
+   "adjusted_ridge_coef_mean": 0.3551122253138789,
+   "adjusted_ridge_coef_std_across_folds": 0.33751164633043007,
+   "oof_permutation_mse_increase": -0.10091360222429444
+  },
+  {
+   "attribute": "Occlusion",
+   "prevalence": 0.1720137207425343,
+   "n_with": 1705,
+   "mean_pawpularity_with": 38.12844574780058,
+   "mean_pawpularity_without": 38.020470330205924,
+   "unadjusted_diff": 0.107975417594659,
+   "unadjusted_ci95": [
+    -0.9761596780804052,
+    1.1852865195900608
+   ],
+   "adjusted_ridge_coef_mean": -0.058696941339686684,
+   "adjusted_ridge_coef_std_across_folds": 0.45840412199889014,
+   "oof_permutation_mse_increase": 0.8637025874719985
+  },
+  {
+   "attribute": "Info",
+   "prevalence": 0.06123890234059726,
+   "n_with": 607,
+   "mean_pawpularity_with": 37.65733113673806,
+   "mean_pawpularity_without": 38.06394411606663,
+   "unadjusted_diff": -0.4066129793285711,
+   "unadjusted_ci95": [
+    -2.0507295328457955,
+    1.2263340067119524
+   ],
+   "adjusted_ridge_coef_mean": -0.6890771479448727,
+   "adjusted_ridge_coef_std_across_folds": 0.36379985190788017,
+   "oof_permutation_mse_increase": 2.02322866827178
+  },
+  {
+   "attribute": "Blur",
+   "prevalence": 0.07041969330104923,
+   "n_with": 698,
+   "mean_pawpularity_with": 36.277936962750715,
+   "mean_pawpularity_without": 38.17245495984372,
+   "unadjusted_diff": -1.8945179970930042,
+   "unadjusted_ci95": [
+    -3.445297473074176,
+    -0.3269913402614575
+   ],
+   "adjusted_ridge_coef_mean": -3.6122285813496346,
+   "adjusted_ridge_coef_std_across_folds": 0.6083053193329798,
+   "oof_permutation_mse_increase": 1.441446298894291
+  }
+ ],
+ "coaching_rules": [
+  {
+   "attribute": "Blur",
+   "adjusted_effect": -3.612,
+   "unadjusted_diff": -1.895,
+   "ci95_excludes_zero": true,
+   "direction": "hurts",
+   "issue_label": "Photo looks blurry",
+   "tip": "Retake in good light, hold steady, tap to focus on the pet.",
+   "trigger_when_attribute_equals": 1
+  },
+  {
+   "attribute": "Eyes",
+   "adjusted_effect": -2.367,
+   "unadjusted_diff": -0.328,
+   "ci95_excludes_zero": false,
+   "direction": "hurts",
+   "issue_label": "Eyes not clearly visible",
+   "tip": "Capture the pet looking toward the camera with eyes open.",
+   "trigger_when_attribute_equals": 1
+  },
+  {
+   "attribute": "Subject Focus",
+   "adjusted_effect": -1.085,
+   "unadjusted_diff": -1.237,
+   "ci95_excludes_zero": false,
+   "direction": "hurts",
+   "issue_label": "Pet is not the main subject",
+   "tip": "Crop so the pet fills most of the frame.",
+   "trigger_when_attribute_equals": 1
+  },
+  {
+   "attribute": "Info",
+   "adjusted_effect": -0.689,
+   "unadjusted_diff": -0.407,
+   "ci95_excludes_zero": false,
+   "direction": "hurts",
+   "issue_label": "Text/graphics overlay",
+   "tip": "Remove text, watermarks or graphics from the cover photo.",
+   "trigger_when_attribute_equals": 1
+  },
+  {
+   "attribute": "Action",
+   "adjusted_effect": -0.261,
+   "unadjusted_diff": -0.284,
+   "ci95_excludes_zero": false,
+   "direction": "hurts",
+   "issue_label": "Pet is mid-action",
+   "tip": "Optional: a calm, posed shot is easier to read at thumbnail size.",
+   "trigger_when_attribute_equals": 1
+  },
+  {
+   "attribute": "Occlusion",
+   "adjusted_effect": -0.059,
+   "unadjusted_diff": 0.108,
+   "ci95_excludes_zero": false,
+   "direction": "hurts",
+   "issue_label": "Pet is partly hidden",
+   "tip": "Move objects/cage bars out of the way so the whole pet is visible.",
+   "trigger_when_attribute_equals": 1
+  },
+  {
+   "attribute": "Human",
+   "adjusted_effect": 0.355,
+   "unadjusted_diff": 0.22,
+   "ci95_excludes_zero": false,
+   "direction": "helps",
+   "issue_label": "A person is in the photo",
+   "tip": "Prefer a photo of the pet alone for the cover image.",
+   "trigger_when_attribute_equals": 0
+  },
+  {
+   "attribute": "Collage",
+   "adjusted_effect": 0.376,
+   "unadjusted_diff": 0.164,
+   "ci95_excludes_zero": false,
+   "direction": "helps",
+   "issue_label": "Photo is a collage",
+   "tip": "Use one clear single photo as the cover image instead of a collage.",
+   "trigger_when_attribute_equals": 0
+  },
+  {
+   "attribute": "Near",
+   "adjusted_effect": 0.46,
+   "unadjusted_diff": 0.06,
+   "ci95_excludes_zero": false,
+   "direction": "helps",
+   "issue_label": "Pet is far away",
+   "tip": "Move closer so the pet fills the frame.",
+   "trigger_when_attribute_equals": 0
+  },
+  {
+   "attribute": "Accessory",
+   "adjusted_effect": 1.184,
+   "unadjusted_diff": 1.088,
+   "ci95_excludes_zero": false,
+   "direction": "helps",
+   "issue_label": "Accessory present",
+   "tip": "Accessories are fine; keep them from hiding the face.",
+   "trigger_when_attribute_equals": 0
+  },
+  {
+   "attribute": "Group",
+   "adjusted_effect": 1.201,
+   "unadjusted_diff": 1.011,
+   "ci95_excludes_zero": false,
+   "direction": "helps",
+   "issue_label": "Several pets in one photo",
+   "tip": "Add a solo photo of this pet as the cover image.",
+   "trigger_when_attribute_equals": 0
+  },
+  {
+   "attribute": "Face",
+   "adjusted_effect": 2.333,
+   "unadjusted_diff": 0.56,
+   "ci95_excludes_zero": false,
+   "direction": "helps",
+   "issue_label": "Face not clearly visible",
+   "tip": "Shoot from the front so the face is visible.",
+   "trigger_when_attribute_equals": 0
+  }
+ ],
+ "client_diagnostics_note": "Phase 2 maps Canvas diagnostics to attributes: Laplacian variance -> Blur; luminance histogram -> exposure; RMS contrast -> contrast; center/edge energy ratio -> Subject Focus / Near; dHash -> duplicate detection. Attributes needing semantic understanding (Eyes, Face, Human, Collage, Info, Accessory, Group, Action, Occlusion) are asked as quick yes/no checklist items or left unknown; unknown attributes are imputed with their training prevalence.",
+ "attribute_prevalence": {
+  "Subject Focus": 0.027643260694108152,
+  "Eyes": 0.7725988700564972,
+  "Face": 0.903954802259887,
+  "Near": 0.8615819209039548,
+  "Action": 0.009987893462469734,
+  "Accessory": 0.06779661016949153,
+  "Group": 0.12933817594834543,
+  "Collage": 0.04963680387409201,
+  "Human": 0.16626311541565778,
+  "Occlusion": 0.1720137207425343,
+  "Info": 0.06123890234059726,
+  "Blur": 0.07041969330104923
+ },
+ "attribution": "Trained on the PetFinder.my Pawpularity Contest starter dataset train.csv (9,912 photos, Kaggle 2021) via public mirror."
+}

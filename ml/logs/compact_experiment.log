@@ -1,0 +1,9 @@
+{"svd": 48, "maxf": 6000, "bits": null, "n_est": null, "leaves": 31, "lr": 0.025, "auc": 0.7976, "ap": 0.6066, "iters": 948}
+{"svd": 48, "maxf": 6000, "bits": 8, "n_est": null, "leaves": 31, "lr": 0.025, "auc": 0.798, "ap": 0.6055, "iters": 627}
+{"svd": 48, "maxf": 6000, "bits": 10, "n_est": null, "leaves": 31, "lr": 0.025, "auc": 0.7978, "ap": 0.6065, "iters": 865}
+{"svd": 48, "maxf": 6000, "bits": 8, "n_est": 400, "leaves": 31, "lr": 0.025, "auc": 0.7989, "ap": 0.6098, "iters": 400}
+{"svd": 48, "maxf": 6000, "bits": 8, "n_est": 300, "leaves": 31, "lr": 0.04, "auc": 0.7982, "ap": 0.6081, "iters": 300}
+{"svd": 48, "maxf": 6000, "bits": 8, "n_est": 450, "leaves": 15, "lr": 0.04, "auc": 0.795, "ap": 0.6023, "iters": 450}
+{"svd": 32, "maxf": 3000, "bits": 8, "n_est": null, "leaves": 31, "lr": 0.025, "auc": 0.7954, "ap": 0.6062, "iters": 625}
+{"svd": 32, "maxf": 4000, "bits": 8, "n_est": null, "leaves": 31, "lr": 0.025, "auc": 0.7973, "ap": 0.6082, "iters": 768}
+{"svd": 24, "maxf": 3000, "bits": 10, "n_est": null, "leaves": 31, "lr": 0.025, "auc": 0.7976, "ap": 0.6071, "iters": 712}

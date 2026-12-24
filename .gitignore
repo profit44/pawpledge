@@ -1,0 +1,17 @@
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+next-env.d.ts
+__pycache__/
+.venv/
+.vercel/
+.env*
+# raw training data is never committed
+*.parquet
+paw_train.csv
+train.csv
+data/raw/
+tools/shots/
+tools/py_unicode_tables.json
+tools/pytab_full.json

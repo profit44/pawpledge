@@ -1,0 +1,17 @@
+{
+  "name": "PawPledge",
+  "short_name": "PawPledge",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FAF8F5",
+  "theme_color": "#0F766E",
+  "description": "Sponsor the shelter pets who wait the longest. Browser ML, simulated payments.",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

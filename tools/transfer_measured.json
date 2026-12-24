@@ -1,0 +1,861 @@
+{
+  "measured_at": "2026-12-24T02:33:43.848Z",
+  "method": "Headless Chrome (CDP encodedDataLength) loading the Next.js static export served with gzip; cold cache, includes Next.js link prefetch of other routes.",
+  "routes": {
+    "/": {
+      "first_visit_wire_bytes": 628690,
+      "link_prefetch_bytes": 11625,
+      "files": [
+        {
+          "path": "/",
+          "wire": 4052,
+          "enc": "gzip"
+        },
+        {
+          "path": "/_next/static/chunks/047le_gp0l0oy.css",
+          "wire": 2521,
+          "enc": "gzip"
+        },
+        {
+          "path": "/_next/static/chunks/3b2e2hlmp0878.js",
+          "wire": 2192,
+          "enc": "gzip"
+        },
+        {
+          "path": "/_next/static/chunks/2mq-pu4_mzyzw.js",
+          "wire": 7896,
+          "enc": "gzip"
+        },
+        {
+          "path": "/_next/static/chunks/2u033ds_jetqp.js",
+          "wire": 47976,
+          "enc": "gzip"
+        },
+        {
+          "path": "/_next/static/chunks/turbopack-2lihmh2pdnr2x.js",
+          "wire": 4377,
+          "enc": "gzip"
+        },
+        {
+          "path": "/_next/static/chunks/3vohjcnkrn60g.js",
+          "wire": 8772,
+          "enc": "gzip"
+        },
+        {
+          "path": "/_next/static/chunks/1w998bag4a2ul.js",
+          "wire": 72471,
+          "enc": "gzip"
+        },
+        {
+          "path": "/_next/static/chunks/0ddrgexfklagj.js",
+          "wire": 14318,
+          "enc": "gzip"
+        },
+        {
+          "path": "/icon.svg",
+          "wire": 436,
+          "enc": "gzip"
+        },
+        {
+          "path": "/data/long_wait_model.json",
+          "wire": 390281,
+          "enc": "gzip"
+        },
+        {
+          "path": "/data/sample_pets.json",
+          "wire": 11525,
+          "enc": "gzip"
+        },
+        {
+          "path": "/",
+          "wire": 199,
+          "enc": "gzip"
+        },
+        {
+          "path": "/pledge-paws/",
+          "wire": 199,
+          "enc": "gzip"
+        },
+        {
+          "path": "/photo-coach/",
+          "wire": 199,
+          "enc": "gzip"
+        },
+        {
+          "path": "/dashboard/",
+          "wire": 199,
+          "enc": "gzip"
+        },
+        {
+          "path": "/__next._tree.txt",
+          "wire": 362,
+          "enc": "gzip"
+        },
+        {
+          "path": "/pledge-paws/__next._tree.txt",
+          "wire": 384,
+          "enc": "gzip"
+        },
+        {
+          "path": "/photo-coach/__next._tree.txt",
+          "wire": 383,
+          "enc": "gzip"
+        },
+        {
+          "path": "/dashboard/__next._tree.txt",
+          "wire": 382,
+          "enc": "gzip"
+        },
+        {
+          "path": "/benchmarks/",
+          "wire": 199,
+          "enc": "gzip"
+        },
+        {
+          "path": "/__next.__PAGE__.txt",
+          "wire": 1749,
+          "enc": "gzip"
+        },
+        {
+          "path": "/pledge-paws/__next.pledge-paws.__PAGE__.txt",
+          "wire": 1797,
+          "enc": "gzip"
+        },
+        {
+          "path": "/benchmarks/__next._tree.txt",
+          "wire": 383,
+          "enc": "gzip"
+        },
+        {
+          "path": "/photo-coach/__next.photo-coach.__PAGE__.txt",
+          "wire": 1796,
+          "enc": "gzip"
+        },
+        {
+          "path": "/dashboard/__next.dashboard.__PAGE__.txt",
+          "wire": 1795,
+          "enc": "gzip"
+        },
+        {
+          "path": "/benchmarks/__next.benchmarks.__PAGE__.txt",
+          "wire": 1798,
+          "enc": "gzip"
+        },
+        {
+          "path": "/_next/static/chunks/07n00lbbs645k.js",
+          "wire": 18514,
+          "enc": "gzip"
+        },
+        {
+          "path": "/_next/static/chunks/15gmrigiez4fl.js",
+          "wire": 8023,
+          "enc": "gzip"
+        },
+        {
+          "path": "/_next/static/chunks/01gbnrqmwynxp.js",
+          "wire": 11619,
+          "enc": "gzip"
+        },
+        {
+          "path": "/_next/static/chunks/0g7tectv_icst.js",
+          "wire": 11893,
+          "enc": "gzip"
+        }
+      ]
+    },
+    "/pledge-paws/": {
+      "first_visit_wire_bytes": 634296,
+      "link_prefetch_bytes": 11625,
+      "files": [
+        {
+          "path": "/pledge-paws/",
+          "wire": 3965,
+          "enc": "gzip"
+        },
+        {
+          "path": "/_next/static/chunks/047le_gp0l0oy.css",
+          "wire": 2521,
+          "enc": "gzip"
+        },
+        {
+          "path": "/_next/static/chunks/3b2e2hlmp0878.js",
+          "wire": 2192,
+          "enc": "gzip"
+        },
+        {
+          "path": "/_next/static/chunks/2mq-pu4_mzyzw.js",
+          "wire": 7896,
+          "enc": "gzip"
+        },
+        {
+          "path": "/_next/static/chunks/2u033ds_jetqp.js",
+          "wire": 47976,
+          "enc": "gzip"
+        },
+        {
+          "path": "/_next/static/chunks/turbopack-2lihmh2pdnr2x.js",
+          "wire": 4377,
+          "enc": "gzip"
+        },
+        {
+          "path": "/_next/static/chunks/3vohjcnkrn60g.js",
+          "wire": 8772,
+          "enc": "gzip"
+        },
+        {
+          "path": "/_next/static/chunks/07n00lbbs645k.js",
+          "wire": 18514,
+          "enc": "gzip"
+        },
+        {
+          "path": "/_next/static/chunks/1w998bag4a2ul.js",
+          "wire": 72471,
+          "enc": "gzip"
+        },
+        {
+          "path": "/data/antibot_config.json",
+          "wire": 1648,
+          "enc": "gzip"
+        },
+        {
+          "path": "/data/photo_coach_model.json",
+          "wire": 4045,
+          "enc": "gzip"
+        },
+        {
+          "path": "/data/long_wait_model.json",
+          "wire": 390281,
+          "enc": "gzip"
+        },
+        {
+          "path": "/data/sample_pets.json",
+          "wire": 11525,
+          "enc": "gzip"
+        },
+        {
+          "path": "/icon.svg",
+          "wire": 436,
+          "enc": "gzip"
+        },
+        {
+          "path": "/",
+          "wire": 199,
+          "enc": "gzip"
+        },
+        {
+          "path": "/pledge-paws/",
+          "wire": 199,
+          "enc": "gzip"
+        },
+        {
+          "path": "/photo-coach/",
+          "wire": 199,
+          "enc": "gzip"
+        },
+        {
+          "path": "/dashboard/",
+          "wire": 199,
+          "enc": "gzip"
+        },
+        {
+          "path": "/__next._tree.txt",
+          "wire": 362,
+          "enc": "gzip"
+        },
+        {
+          "path": "/pledge-paws/__next._tree.txt",
+          "wire": 384,
+          "enc": "gzip"
+        },
+        {
+          "path": "/photo-coach/__next._tree.txt",
+          "wire": 383,
+          "enc": "gzip"
+        },
+        {
+          "path": "/dashboard/__next._tree.txt",
+          "wire": 382,
+          "enc": "gzip"
+        },
+        {
+          "path": "/benchmarks/",
+          "wire": 199,
+          "enc": "gzip"
+        },
+        {
+          "path": "/__next.__PAGE__.txt",
+          "wire": 1749,
+          "enc": "gzip"
+        },
+        {
+          "path": "/pledge-paws/__next.pledge-paws.__PAGE__.txt",
+          "wire": 1797,
+          "enc": "gzip"
+        },
+        {
+          "path": "/photo-coach/__next.photo-coach.__PAGE__.txt",
+          "wire": 1796,
+          "enc": "gzip"
+        },
+        {
+          "path": "/benchmarks/__next._tree.txt",
+          "wire": 383,
+          "enc": "gzip"
+        },
+        {
+          "path": "/dashboard/__next.dashboard.__PAGE__.txt",
+          "wire": 1795,
+          "enc": "gzip"
+        },
+        {
+          "path": "/_next/static/chunks/15gmrigiez4fl.js",
+          "wire": 8023,
+          "enc": "gzip"
+        },
+        {
+          "path": "/_next/static/chunks/0ddrgexfklagj.js",
+          "wire": 14318,
+          "enc": "gzip"
+        },
+        {
+          "path": "/benchmarks/__next.benchmarks.__PAGE__.txt",
+          "wire": 1798,
+          "enc": "gzip"
+        },
+        {
+          "path": "/_next/static/chunks/01gbnrqmwynxp.js",
+          "wire": 11619,
+          "enc": "gzip"
+        },
+        {
+          "path": "/_next/static/chunks/0g7tectv_icst.js",
+          "wire": 11893,
+          "enc": "gzip"
+        }
+      ]
+    },
+    "/photo-coach/": {
+      "first_visit_wire_bytes": 231007,
+      "link_prefetch_bytes": 11625,
+      "files": [
+        {
+          "path": "/photo-coach/",
+          "wire": 4130,
+          "enc": "gzip"
+        },
+        {
+          "path": "/_next/static/chunks/047le_gp0l0oy.css",
+          "wire": 2521,
+          "enc": "gzip"
+        },
+        {
+          "path": "/_next/static/chunks/3b2e2hlmp0878.js",
+          "wire": 2192,
+          "enc": "gzip"
+        },
+        {
+          "path": "/_next/static/chunks/2mq-pu4_mzyzw.js",
+          "wire": 7896,
+          "enc": "gzip"
+        },
+        {
+          "path": "/_next/static/chunks/2u033ds_jetqp.js",
+          "wire": 47976,
+          "enc": "gzip"
+        },
+        {
+          "path": "/_next/static/chunks/turbopack-2lihmh2pdnr2x.js",
+          "wire": 4377,
+          "enc": "gzip"
+        },
+        {
+          "path": "/_next/static/chunks/3vohjcnkrn60g.js",
+          "wire": 8772,
+          "enc": "gzip"
+        },
+        {
+          "path": "/_next/static/chunks/15gmrigiez4fl.js",
+          "wire": 8023,
+          "enc": "gzip"
+        },
+        {
+          "path": "/_next/static/chunks/1w998bag4a2ul.js",
+          "wire": 72471,
+          "enc": "gzip"
+        },
+        {
+          "path": "/icon.svg",
+          "wire": 436,
+          "enc": "gzip"
+        },
+        {
+          "path": "/data/photo_coach_model.json",
+          "wire": 4045,
+          "enc": "gzip"
+        },
+        {
+          "path": "/",
+          "wire": 199,
+          "enc": "gzip"
+        },
+        {
+          "path": "/pledge-paws/",
+          "wire": 199,
+          "enc": "gzip"
+        },
+        {
+          "path": "/photo-coach/",
+          "wire": 199,
+          "enc": "gzip"
+        },
+        {
+          "path": "/dashboard/",
+          "wire": 199,
+          "enc": "gzip"
+        },
+        {
+          "path": "/__next._tree.txt",
+          "wire": 362,
+          "enc": "gzip"
+        },
+        {
+          "path": "/pledge-paws/__next._tree.txt",
+          "wire": 384,
+          "enc": "gzip"
+        },
+        {
+          "path": "/photo-coach/__next._tree.txt",
+          "wire": 383,
+          "enc": "gzip"
+        },
+        {
+          "path": "/dashboard/__next._tree.txt",
+          "wire": 382,
+          "enc": "gzip"
+        },
+        {
+          "path": "/benchmarks/",
+          "wire": 199,
+          "enc": "gzip"
+        },
+        {
+          "path": "/__next.__PAGE__.txt",
+          "wire": 1749,
+          "enc": "gzip"
+        },
+        {
+          "path": "/benchmarks/__next._tree.txt",
+          "wire": 383,
+          "enc": "gzip"
+        },
+        {
+          "path": "/pledge-paws/__next.pledge-paws.__PAGE__.txt",
+          "wire": 1797,
+          "enc": "gzip"
+        },
+        {
+          "path": "/photo-coach/__next.photo-coach.__PAGE__.txt",
+          "wire": 1796,
+          "enc": "gzip"
+        },
+        {
+          "path": "/dashboard/__next.dashboard.__PAGE__.txt",
+          "wire": 1795,
+          "enc": "gzip"
+        },
+        {
+          "path": "/_next/static/chunks/0ddrgexfklagj.js",
+          "wire": 14318,
+          "enc": "gzip"
+        },
+        {
+          "path": "/benchmarks/__next.benchmarks.__PAGE__.txt",
+          "wire": 1798,
+          "enc": "gzip"
+        },
+        {
+          "path": "/_next/static/chunks/07n00lbbs645k.js",
+          "wire": 18514,
+          "enc": "gzip"
+        },
+        {
+          "path": "/_next/static/chunks/01gbnrqmwynxp.js",
+          "wire": 11619,
+          "enc": "gzip"
+        },
+        {
+          "path": "/_next/static/chunks/0g7tectv_icst.js",
+          "wire": 11893,
+          "enc": "gzip"
+        }
+      ]
+    },
+    "/dashboard/": {
+      "first_visit_wire_bytes": 628227,
+      "link_prefetch_bytes": 11625,
+      "files": [
+        {
+          "path": "/dashboard/",
+          "wire": 3589,
+          "enc": "gzip"
+        },
+        {
+          "path": "/_next/static/chunks/047le_gp0l0oy.css",
+          "wire": 2521,
+          "enc": "gzip"
+        },
+        {
+          "path": "/_next/static/chunks/3b2e2hlmp0878.js",
+          "wire": 2192,
+          "enc": "gzip"
+        },
+        {
+          "path": "/_next/static/chunks/2mq-pu4_mzyzw.js",
+          "wire": 7896,
+          "enc": "gzip"
+        },
+        {
+          "path": "/_next/static/chunks/2u033ds_jetqp.js",
+          "wire": 47976,
+          "enc": "gzip"
+        },
+        {
+          "path": "/_next/static/chunks/turbopack-2lihmh2pdnr2x.js",
+          "wire": 4377,
+          "enc": "gzip"
+        },
+        {
+          "path": "/_next/static/chunks/3vohjcnkrn60g.js",
+          "wire": 8772,
+          "enc": "gzip"
+        },
+        {
+          "path": "/_next/static/chunks/01gbnrqmwynxp.js",
+          "wire": 11619,
+          "enc": "gzip"
+        },
+        {
+          "path": "/_next/static/chunks/1w998bag4a2ul.js",
+          "wire": 72471,
+          "enc": "gzip"
+        },
+        {
+          "path": "/data/long_wait_model.json",
+          "wire": 390281,
+          "enc": "gzip"
+        },
+        {
+          "path": "/data/sample_pets.json",
+          "wire": 11525,
+          "enc": "gzip"
+        },
+        {
+          "path": "/",
+          "wire": 199,
+          "enc": "gzip"
+        },
+        {
+          "path": "/pledge-paws/",
+          "wire": 199,
+          "enc": "gzip"
+        },
+        {
+          "path": "/photo-coach/",
+          "wire": 199,
+          "enc": "gzip"
+        },
+        {
+          "path": "/icon.svg",
+          "wire": 436,
+          "enc": "gzip"
+        },
+        {
+          "path": "/dashboard/",
+          "wire": 199,
+          "enc": "gzip"
+        },
+        {
+          "path": "/__next._tree.txt",
+          "wire": 362,
+          "enc": "gzip"
+        },
+        {
+          "path": "/pledge-paws/__next._tree.txt",
+          "wire": 384,
+          "enc": "gzip"
+        },
+        {
+          "path": "/photo-coach/__next._tree.txt",
+          "wire": 383,
+          "enc": "gzip"
+        },
+        {
+          "path": "/dashboard/__next._tree.txt",
+          "wire": 382,
+          "enc": "gzip"
+        },
+        {
+          "path": "/benchmarks/",
+          "wire": 199,
+          "enc": "gzip"
+        },
+        {
+          "path": "/__next.__PAGE__.txt",
+          "wire": 1749,
+          "enc": "gzip"
+        },
+        {
+          "path": "/pledge-paws/__next.pledge-paws.__PAGE__.txt",
+          "wire": 1797,
+          "enc": "gzip"
+        },
+        {
+          "path": "/photo-coach/__next.photo-coach.__PAGE__.txt",
+          "wire": 1796,
+          "enc": "gzip"
+        },
+        {
+          "path": "/benchmarks/__next._tree.txt",
+          "wire": 383,
+          "enc": "gzip"
+        },
+        {
+          "path": "/dashboard/__next.dashboard.__PAGE__.txt",
+          "wire": 1795,
+          "enc": "gzip"
+        },
+        {
+          "path": "/_next/static/chunks/0ddrgexfklagj.js",
+          "wire": 14318,
+          "enc": "gzip"
+        },
+        {
+          "path": "/_next/static/chunks/15gmrigiez4fl.js",
+          "wire": 8023,
+          "enc": "gzip"
+        },
+        {
+          "path": "/benchmarks/__next.benchmarks.__PAGE__.txt",
+          "wire": 1798,
+          "enc": "gzip"
+        },
+        {
+          "path": "/_next/static/chunks/07n00lbbs645k.js",
+          "wire": 18514,
+          "enc": "gzip"
+        },
+        {
+          "path": "/_next/static/chunks/0g7tectv_icst.js",
+          "wire": 11893,
+          "enc": "gzip"
+        }
+      ]
+    },
+    "/benchmarks/": {
+      "first_visit_wire_bytes": 1645759,
+      "link_prefetch_bytes": 11625,
+      "files": [
+        {
+          "path": "/benchmarks/",
+          "wire": 4042,
+          "enc": "gzip"
+        },
+        {
+          "path": "/_next/static/chunks/047le_gp0l0oy.css",
+          "wire": 2521,
+          "enc": "gzip"
+        },
+        {
+          "path": "/_next/static/chunks/3b2e2hlmp0878.js",
+          "wire": 2192,
+          "enc": "gzip"
+        },
+        {
+          "path": "/_next/static/chunks/2mq-pu4_mzyzw.js",
+          "wire": 7896,
+          "enc": "gzip"
+        },
+        {
+          "path": "/_next/static/chunks/2u033ds_jetqp.js",
+          "wire": 47976,
+          "enc": "gzip"
+        },
+        {
+          "path": "/_next/static/chunks/turbopack-2lihmh2pdnr2x.js",
+          "wire": 4377,
+          "enc": "gzip"
+        },
+        {
+          "path": "/_next/static/chunks/3vohjcnkrn60g.js",
+          "wire": 8772,
+          "enc": "gzip"
+        },
+        {
+          "path": "/_next/static/chunks/0g7tectv_icst.js",
+          "wire": 11893,
+          "enc": "gzip"
+        },
+        {
+          "path": "/_next/static/chunks/1w998bag4a2ul.js",
+          "wire": 72471,
+          "enc": "gzip"
+        },
+        {
+          "path": "/charts/01_long_wait_model_comparison.png",
+          "wire": 218705,
+          "enc": "identity"
+        },
+        {
+          "path": "/charts/02_calibration_and_lift.png",
+          "wire": 266008,
+          "enc": "identity"
+        },
+        {
+          "path": "/charts/03_error_analysis_species_age_state.png",
+          "wire": 313665,
+          "enc": "identity"
+        },
+        {
+          "path": "/charts/04_antibot_and_cost_margin.png",
+          "wire": 205501,
+          "enc": "identity"
+        },
+        {
+          "path": "/icon.svg",
+          "wire": 436,
+          "enc": "gzip"
+        },
+        {
+          "path": "/data/long_wait_metrics.json",
+          "wire": 5361,
+          "enc": "gzip"
+        },
+        {
+          "path": "/data/long_wait_fold_metrics.csv",
+          "wire": 2047,
+          "enc": "gzip"
+        },
+        {
+          "path": "/data/long_wait_error_analysis.csv",
+          "wire": 1976,
+          "enc": "gzip"
+        },
+        {
+          "path": "/data/cost_margin.json",
+          "wire": 2168,
+          "enc": "gzip"
+        },
+        {
+          "path": "/data/antibot_config.json",
+          "wire": 1648,
+          "enc": "gzip"
+        },
+        {
+          "path": "/",
+          "wire": 199,
+          "enc": "gzip"
+        },
+        {
+          "path": "/pledge-paws/",
+          "wire": 199,
+          "enc": "gzip"
+        },
+        {
+          "path": "/photo-coach/",
+          "wire": 199,
+          "enc": "gzip"
+        },
+        {
+          "path": "/dashboard/",
+          "wire": 199,
+          "enc": "gzip"
+        },
+        {
+          "path": "/data/long_wait_model.json",
+          "wire": 390281,
+          "enc": "gzip"
+        },
+        {
+          "path": "/data/sample_pets.json",
+          "wire": 11525,
+          "enc": "gzip"
+        },
+        {
+          "path": "/__next._tree.txt",
+          "wire": 362,
+          "enc": "gzip"
+        },
+        {
+          "path": "/pledge-paws/__next._tree.txt",
+          "wire": 384,
+          "enc": "gzip"
+        },
+        {
+          "path": "/photo-coach/__next._tree.txt",
+          "wire": 383,
+          "enc": "gzip"
+        },
+        {
+          "path": "/dashboard/__next._tree.txt",
+          "wire": 382,
+          "enc": "gzip"
+        },
+        {
+          "path": "/benchmarks/",
+          "wire": 199,
+          "enc": "gzip"
+        },
+        {
+          "path": "/__next.__PAGE__.txt",
+          "wire": 1749,
+          "enc": "gzip"
+        },
+        {
+          "path": "/pledge-paws/__next.pledge-paws.__PAGE__.txt",
+          "wire": 1797,
+          "enc": "gzip"
+        },
+        {
+          "path": "/photo-coach/__next.photo-coach.__PAGE__.txt",
+          "wire": 1796,
+          "enc": "gzip"
+        },
+        {
+          "path": "/benchmarks/__next._tree.txt",
+          "wire": 383,
+          "enc": "gzip"
+        },
+        {
+          "path": "/dashboard/__next.dashboard.__PAGE__.txt",
+          "wire": 1795,
+          "enc": "gzip"
+        },
+        {
+          "path": "/_next/static/chunks/0ddrgexfklagj.js",
+          "wire": 14318,
+          "enc": "gzip"
+        },
+        {
+          "path": "/benchmarks/__next.benchmarks.__PAGE__.txt",
+          "wire": 1798,
+          "enc": "gzip"
+        },
+        {
+          "path": "/_next/static/chunks/07n00lbbs645k.js",
+          "wire": 18514,
+          "enc": "gzip"
+        },
+        {
+          "path": "/_next/static/chunks/15gmrigiez4fl.js",
+          "wire": 8023,
+          "enc": "gzip"
+        },
+        {
+          "path": "/_next/static/chunks/01gbnrqmwynxp.js",
+          "wire": 11619,
+          "enc": "gzip"
+        }
+      ]
+    }
+  }
+}

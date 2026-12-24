@@ -1,0 +1,359 @@
+{
+ "measured": {
+  "artifact_sizes": {
+   "long_wait_model.json": {
+    "bytes": 1300122,
+    "gzip_bytes": 385404
+   },
+   "photo_coach_model.json": {
+    "bytes": 12966,
+    "gzip_bytes": 3860
+   },
+   "antibot_config.json": {
+    "bytes": 4460,
+    "gzip_bytes": 1433
+   },
+   "sample_pets.json": {
+    "bytes": 43720,
+    "gzip_bytes": 11272
+   }
+  },
+  "latency": {
+   "reference_python_end_to_end_ms_per_profile": 0.7520006933433857,
+   "reference_python_tree_eval_ms_per_profile": 0.2863851033422785,
+   "n_profiles_timed": 300,
+   "note": "Single-thread CPython reference evaluator incl. TF-IDF/SVD feature building; a browser JS engine is typically faster than CPython, but browser latency must be measured in Phase 2."
+  }
+ },
+ "assumptions": {
+  "usage_per_mau": {
+   "low": {
+    "sessions_per_month": 2,
+    "photo_checks_per_month": 1,
+    "text_checks_per_month": 1,
+    "paid_pledges_per_month": 0.5
+   },
+   "base": {
+    "sessions_per_month": 4,
+    "photo_checks_per_month": 3,
+    "text_checks_per_month": 3,
+    "paid_pledges_per_month": 1.0
+   },
+   "high": {
+    "sessions_per_month": 8,
+    "photo_checks_per_month": 6,
+    "text_checks_per_month": 6,
+    "paid_pledges_per_month": 2.0
+   }
+  },
+  "tokens_per_api_analysis": {
+   "photo_check": {
+    "input": 1300,
+    "output": 200
+   },
+   "text_check": {
+    "input": 700,
+    "output": 150
+   }
+  },
+  "funding_scenarios": {
+   "low": {
+    "share_users_sponsoring": 0.02,
+    "avg_monthly_pledge_usd": 3.0,
+    "sponsor_match_usd_per_1000_mau": 0.0
+   },
+   "base": {
+    "share_users_sponsoring": 0.05,
+    "avg_monthly_pledge_usd": 5.0,
+    "sponsor_match_usd_per_1000_mau": 50.0
+   },
+   "high": {
+    "share_users_sponsoring": 0.1,
+    "avg_monthly_pledge_usd": 8.0,
+    "sponsor_match_usd_per_1000_mau": 150.0
+   }
+  },
+  "processor_fee": {
+   "pct": 0.03,
+   "fixed_usd": 0.3
+  },
+  "app_shell_gz_bytes_assumption": 250000,
+  "repeat_session_revalidation_bytes_assumption": 1024,
+  "label": "Usage, token counts, funding and fee values are scenario assumptions, not observed live revenue."
+ },
+ "architecture_a_static_browser_ml": {
+  "low": {
+   "transfer_gb_per_1000_mau": 0.652993,
+   "vercel_hobby_included_gb": 100,
+   "share_of_vercel_hobby_transfer": 0.006529930000000001,
+   "monthly_hosting_cost_usd": 0.0,
+   "server_inference_cost_usd": 0.0,
+   "client_cpu_ms_per_prediction_reference": 0.7520006933433857
+  },
+  "base": {
+   "transfer_gb_per_1000_mau": 0.655041,
+   "vercel_hobby_included_gb": 100,
+   "share_of_vercel_hobby_transfer": 0.0065504099999999996,
+   "monthly_hosting_cost_usd": 0.0,
+   "server_inference_cost_usd": 0.0,
+   "client_cpu_ms_per_prediction_reference": 0.7520006933433857
+  },
+  "high": {
+   "transfer_gb_per_1000_mau": 0.659137,
+   "vercel_hobby_included_gb": 100,
+   "share_of_vercel_hobby_transfer": 0.00659137,
+   "monthly_hosting_cost_usd": 0.0,
+   "server_inference_cost_usd": 0.0,
+   "client_cpu_ms_per_prediction_reference": 0.7520006933433857
+  }
+ },
+ "architecture_b_api_vlm": {
+  "gemini-3.1-flash-lite": {
+   "usd_per_photo_check": 0.000625,
+   "usd_per_text_check": 0.0004,
+   "price_source": "https://ai.google.dev/gemini-api/docs/pricing",
+   "input_per_m": 0.25,
+   "output_per_m": 1.5,
+   "monthly_cost_per_1000_mau_low": 1.0250000000000001,
+   "analyses_per_1000_mau_low": 2000,
+   "monthly_cost_per_1000_mau_base": 3.075,
+   "analyses_per_1000_mau_base": 6000,
+   "monthly_cost_per_1000_mau_high": 6.15,
+   "analyses_per_1000_mau_high": 12000
+  },
+  "claude-haiku-5.5": {
+   "usd_per_photo_check": 0.00023,
+   "usd_per_text_check": 0.000145,
+   "price_source": "https://docs.anthropic.com/en/docs/about-claude/pricing",
+   "input_per_m": 0.1,
+   "output_per_m": 0.5,
+   "monthly_cost_per_1000_mau_low": 0.375,
+   "analyses_per_1000_mau_low": 2000,
+   "monthly_cost_per_1000_mau_base": 1.1250000000000002,
+   "analyses_per_1000_mau_base": 6000,
+   "monthly_cost_per_1000_mau_high": 2.2500000000000004,
+   "analyses_per_1000_mau_high": 12000
+  },
+  "gpt-6-luna": {
+   "usd_per_photo_check": 0.00023,
+   "usd_per_text_check": 0.000145,
+   "price_source": "https://platform.openai.com/docs/pricing",
+   "input_per_m": 0.1,
+   "output_per_m": 0.5,
+   "monthly_cost_per_1000_mau_low": 0.375,
+   "analyses_per_1000_mau_low": 2000,
+   "monthly_cost_per_1000_mau_base": 1.1250000000000002,
+   "analyses_per_1000_mau_base": 6000,
+   "monthly_cost_per_1000_mau_high": 2.2500000000000004,
+   "analyses_per_1000_mau_high": 12000
+  }
+ },
+ "api_cost_per_analysis": {
+  "gemini-3.1-flash-lite": {
+   "photo_check_usd": 0.000625,
+   "text_check_usd": 0.0004
+  },
+  "claude-haiku-5.5": {
+   "photo_check_usd": 0.00023,
+   "text_check_usd": 0.000145
+  },
+  "gpt-6-luna": {
+   "photo_check_usd": 0.00023,
+   "text_check_usd": 0.000145
+  }
+ },
+ "funding": {
+  "low": {
+   "share_users_sponsoring": 0.02,
+   "avg_monthly_pledge_usd": 3.0,
+   "sponsor_match_usd_per_1000_mau": 0.0,
+   "gross_usd_per_1000_mau": 60.0,
+   "transactions": 10.0,
+   "processor_fees_usd": 4.8,
+   "net_funds_usd_per_1000_mau": 55.2
+  },
+  "base": {
+   "share_users_sponsoring": 0.05,
+   "avg_monthly_pledge_usd": 5.0,
+   "sponsor_match_usd_per_1000_mau": 50.0,
+   "gross_usd_per_1000_mau": 300.0,
+   "transactions": 50.0,
+   "processor_fees_usd": 22.5,
+   "net_funds_usd_per_1000_mau": 277.5
+  },
+  "high": {
+   "share_users_sponsoring": 0.1,
+   "avg_monthly_pledge_usd": 8.0,
+   "sponsor_match_usd_per_1000_mau": 150.0,
+   "gross_usd_per_1000_mau": 950.0,
+   "transactions": 200.0,
+   "processor_fees_usd": 84.0,
+   "net_funds_usd_per_1000_mau": 866.0
+  }
+ },
+ "margins": {
+  "low": {
+   "net_funds_usd_per_1000_mau": 55.2,
+   "arch_a_cost_usd": 0.0,
+   "arch_a_margin_usd": 55.2,
+   "arch_a_cost_share_of_net_funds": 0.0,
+   "arch_b_gemini-3.1-flash-lite_cost_usd": 1.0250000000000001,
+   "arch_b_gemini-3.1-flash-lite_margin_usd": 54.175000000000004,
+   "arch_b_gemini-3.1-flash-lite_cost_share_of_net_funds": 0.018568840579710148,
+   "arch_b_claude-haiku-5.5_cost_usd": 0.375,
+   "arch_b_claude-haiku-5.5_margin_usd": 54.825,
+   "arch_b_claude-haiku-5.5_cost_share_of_net_funds": 0.006793478260869565,
+   "arch_b_gpt-6-luna_cost_usd": 0.375,
+   "arch_b_gpt-6-luna_margin_usd": 54.825,
+   "arch_b_gpt-6-luna_cost_share_of_net_funds": 0.006793478260869565
+  },
+  "base": {
+   "net_funds_usd_per_1000_mau": 277.5,
+   "arch_a_cost_usd": 0.0,
+   "arch_a_margin_usd": 277.5,
+   "arch_a_cost_share_of_net_funds": 0.0,
+   "arch_b_gemini-3.1-flash-lite_cost_usd": 3.075,
+   "arch_b_gemini-3.1-flash-lite_margin_usd": 274.425,
+   "arch_b_gemini-3.1-flash-lite_cost_share_of_net_funds": 0.011081081081081082,
+   "arch_b_claude-haiku-5.5_cost_usd": 1.1250000000000002,
+   "arch_b_claude-haiku-5.5_margin_usd": 276.375,
+   "arch_b_claude-haiku-5.5_cost_share_of_net_funds": 0.004054054054054055,
+   "arch_b_gpt-6-luna_cost_usd": 1.1250000000000002,
+   "arch_b_gpt-6-luna_margin_usd": 276.375,
+   "arch_b_gpt-6-luna_cost_share_of_net_funds": 0.004054054054054055
+  },
+  "high": {
+   "net_funds_usd_per_1000_mau": 866.0,
+   "arch_a_cost_usd": 0.0,
+   "arch_a_margin_usd": 866.0,
+   "arch_a_cost_share_of_net_funds": 0.0,
+   "arch_b_gemini-3.1-flash-lite_cost_usd": 6.15,
+   "arch_b_gemini-3.1-flash-lite_margin_usd": 859.85,
+   "arch_b_gemini-3.1-flash-lite_cost_share_of_net_funds": 0.00710161662817552,
+   "arch_b_claude-haiku-5.5_cost_usd": 2.2500000000000004,
+   "arch_b_claude-haiku-5.5_margin_usd": 863.75,
+   "arch_b_claude-haiku-5.5_cost_share_of_net_funds": 0.002598152424942264,
+   "arch_b_gpt-6-luna_cost_usd": 2.2500000000000004,
+   "arch_b_gpt-6-luna_margin_usd": 863.75,
+   "arch_b_gpt-6-luna_cost_share_of_net_funds": 0.002598152424942264
+  }
+ },
+ "break_even": {
+  "gemini-3.1-flash-lite": {
+   "low": {
+    "api_cost_usd_per_1000_mau": 1.0250000000000001,
+    "net_usd_per_avg_pledge": 2.6100000000000003,
+    "paid_pledges_needed_to_cover_api_cost_per_1000_mau": 0.39272030651340994,
+    "scenario_paid_pledges_per_1000_mau": 10.0
+   },
+   "base": {
+    "api_cost_usd_per_1000_mau": 3.075,
+    "net_usd_per_avg_pledge": 4.55,
+    "paid_pledges_needed_to_cover_api_cost_per_1000_mau": 0.6758241758241759,
+    "scenario_paid_pledges_per_1000_mau": 50.0
+   },
+   "high": {
+    "api_cost_usd_per_1000_mau": 6.15,
+    "net_usd_per_avg_pledge": 7.46,
+    "paid_pledges_needed_to_cover_api_cost_per_1000_mau": 0.8243967828418232,
+    "scenario_paid_pledges_per_1000_mau": 200.0
+   }
+  },
+  "claude-haiku-5.5": {
+   "low": {
+    "api_cost_usd_per_1000_mau": 0.375,
+    "net_usd_per_avg_pledge": 2.6100000000000003,
+    "paid_pledges_needed_to_cover_api_cost_per_1000_mau": 0.14367816091954022,
+    "scenario_paid_pledges_per_1000_mau": 10.0
+   },
+   "base": {
+    "api_cost_usd_per_1000_mau": 1.1250000000000002,
+    "net_usd_per_avg_pledge": 4.55,
+    "paid_pledges_needed_to_cover_api_cost_per_1000_mau": 0.24725274725274732,
+    "scenario_paid_pledges_per_1000_mau": 50.0
+   },
+   "high": {
+    "api_cost_usd_per_1000_mau": 2.2500000000000004,
+    "net_usd_per_avg_pledge": 7.46,
+    "paid_pledges_needed_to_cover_api_cost_per_1000_mau": 0.3016085790884719,
+    "scenario_paid_pledges_per_1000_mau": 200.0
+   }
+  },
+  "gpt-6-luna": {
+   "low": {
+    "api_cost_usd_per_1000_mau": 0.375,
+    "net_usd_per_avg_pledge": 2.6100000000000003,
+    "paid_pledges_needed_to_cover_api_cost_per_1000_mau": 0.14367816091954022,
+    "scenario_paid_pledges_per_1000_mau": 10.0
+   },
+   "base": {
+    "api_cost_usd_per_1000_mau": 1.1250000000000002,
+    "net_usd_per_avg_pledge": 4.55,
+    "paid_pledges_needed_to_cover_api_cost_per_1000_mau": 0.24725274725274732,
+    "scenario_paid_pledges_per_1000_mau": 50.0
+   },
+   "high": {
+    "api_cost_usd_per_1000_mau": 2.2500000000000004,
+    "net_usd_per_avg_pledge": 7.46,
+    "paid_pledges_needed_to_cover_api_cost_per_1000_mau": 0.3016085790884719,
+    "scenario_paid_pledges_per_1000_mau": 200.0
+   }
+  }
+ },
+ "hosting_break_even": {
+  "vercel_hobby_transfer_limit_gb": 100,
+  "base_transfer_bytes_per_mau": 655041,
+  "mau_until_vercel_hobby_transfer_exceeded": 152662.19977070138,
+  "cloudflare_pages_free": "static asset bandwidth free/unlimited per Cloudflare Pages docs"
+ },
+ "phase2_measured_bundle": {
+  "first_visit_transfer_gz_bytes": 628690,
+  "measured_at": "2026-12-24T02:33:43.848Z",
+  "note": "app shell + prefetch 221.6 KB + long-wait model 381.1 KB + starter profiles 11.3 KB (gzip on the wire)"
+ },
+ "phase2_measured": {
+  "measured_at": "2026-12-24T02:33:43.848Z",
+  "method": "Headless Chrome (CDP encodedDataLength) loading the Next.js static export served with gzip; cold cache, includes Next.js link prefetch of other routes.",
+  "first_visit_transfer_gz_bytes": 628690,
+  "long_wait_model_wire_bytes": 390281,
+  "sample_pets_wire_bytes": 11525,
+  "app_shell_and_prefetch_wire_bytes": 226884,
+  "phase1_app_shell_assumption_bytes": 250000,
+  "per_route_first_visit_wire_bytes": {
+   "/": 628690,
+   "/pledge-paws/": 634296,
+   "/photo-coach/": 231007,
+   "/dashboard/": 628227,
+   "/benchmarks/": 1645759
+  },
+  "note": "Cold first visit of the home route of the Next.js static export, gzip on the wire, including Next.js prefetch of the other routes."
+ },
+ "architecture_a_static_browser_ml_phase2_measured": {
+  "low": {
+   "transfer_gb_per_1000_mau": 0.629714,
+   "vercel_hobby_included_gb": 100,
+   "share_of_vercel_hobby_transfer": 0.00629714,
+   "monthly_hosting_cost_usd": 0.0,
+   "server_inference_cost_usd": 0.0
+  },
+  "base": {
+   "transfer_gb_per_1000_mau": 0.631762,
+   "vercel_hobby_included_gb": 100,
+   "share_of_vercel_hobby_transfer": 0.00631762,
+   "monthly_hosting_cost_usd": 0.0,
+   "server_inference_cost_usd": 0.0
+  },
+  "high": {
+   "transfer_gb_per_1000_mau": 0.635858,
+   "vercel_hobby_included_gb": 100,
+   "share_of_vercel_hobby_transfer": 0.00635858,
+   "monthly_hosting_cost_usd": 0.0,
+   "server_inference_cost_usd": 0.0
+  }
+ },
+ "hosting_break_even_phase2_measured": {
+  "vercel_hobby_transfer_limit_gb": 100,
+  "base_transfer_bytes_per_mau": 631762,
+  "mau_until_vercel_hobby_transfer_exceeded": 158287.45635223392
+ }
+}
