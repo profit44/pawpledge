@@ -2,7 +2,7 @@
 
 PawPledge is a browser-ML fundraising app for the shelter pets that wait the longest. It was built for the Kaggle competition **PetFinder.my – AI Fur Good**.
 
-**Live demo:** LIVE_URL
+**Live demo:** https://pawpledge-two.vercel.app
 **Kaggle Notebook:** KAGGLE_NOTEBOOK_LINK
 **Writeup draft:** [docs/KAGGLE_WRITEUP.md](docs/KAGGLE_WRITEUP.md)
 
