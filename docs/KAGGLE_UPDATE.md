@@ -28,4 +28,14 @@ Upload the re-executed `notebooks/pawpledge_modeling_and_validation.ipynb`. Chan
 
 ## 3. Media gallery
 
-Screenshots of the home queue in the repo were taken before the held-out ranking. If the gallery shows the old queue percentages (for example Puppies at 80.2%), replace those screenshots after the live deploy. The demo video was not re-recorded, so it still shows the previous in-sample queue scores.
+The repo images were retaken on 29 December 2026 from the live app at https://pawpledge-two.vercel.app and now show the 5-fold held-out scores. They replace the earlier files under the same names:
+
+- `docs/media/cover.png`
+- `docs/media/screenshots/01_home.png` and `docs/media/screenshots/02_home_bm.png` (English and Bahasa Melayu home queue)
+- `docs/media/screenshots/04_pledge_replay.png` and `docs/media/screenshots/05_pledge_bot.png`
+- `docs/media/screenshots/07_dashboard.png` (full page, now 1440 × 1837 to include the held-out score explanation, all 20 rows and the simulated ledger)
+- `docs/media/screenshots/08_benchmarks.png` and `docs/media/screenshots/09_mobile_home.png`
+
+The top of the queue now shows Unnamed dog at 95.5%, We Are No.1 To 7 at 66.7% and Mummy at 62.6%. Puppies is 49.6% and ECRU is 49.4%. There are 21 high or critical profiles.
+
+If the Kaggle gallery still shows the old queue percentages (for example Puppies at 80.2%), replace those gallery images with the files listed above. Images that were uploaded directly to Kaggle, including images inserted into the writeup body, also need to be uploaded again manually. Kaggle was not edited in this pass. The demo video was not re-recorded, so it still shows the previous in-sample queue scores.
