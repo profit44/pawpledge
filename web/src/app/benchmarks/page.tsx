@@ -5,7 +5,7 @@ import { loadJson, loadLongWaitModel, loadSamples } from "@/lib/data";
 import { predict, prepareModel, type LongWaitArtifact } from "@/lib/ml/longWaitEngine";
 
 interface Metrics { cv: Record<string, { pooled_oof: Record<string, number>; fold_std: Record<string, number> }>; n_rows: number; long_wait_rate: number }
-interface Cost { architecture_a_static_browser_ml: Record<string, { transfer_gb_per_1000_mau: number; monthly_hosting_cost_usd: number }>; architecture_b_api_vlm: Record<string, Record<string, number | string>>; funding: Record<string, { net_funds_usd_per_1000_mau: number; gross_usd_per_1000_mau: number; processor_fees_usd: number }>; phase2_measured_bundle?: { first_visit_transfer_gz_bytes: number; measured_at: string; note: string } }
+interface Cost { architecture_a_static_browser_ml: Record<string, { transfer_gb_per_1000_mau: number; monthly_hosting_cost_usd: number }>; architecture_a_static_browser_ml_phase2_measured?: Record<string, { transfer_gb_per_1000_mau: number; monthly_hosting_cost_usd: number }>; architecture_b_api_vlm: Record<string, Record<string, number | string>>; funding: Record<string, { net_funds_usd_per_1000_mau: number; gross_usd_per_1000_mau: number; processor_fees_usd: number }>; phase2_measured_bundle?: { first_visit_transfer_gz_bytes: number; measured_at: string; note: string } }
 interface AntiBot { benchmark: { test: Record<string, number>; test_per_class: Record<string, { n: number; flag_rate_at_threshold: number; mean_risk: number }>; label: string } }
 
 function parseCsv(text: string): Record<string, string>[] {
@@ -55,7 +55,7 @@ export default function Benchmarks() {
 
   return (
     <>
-      <h1>{L(lang, "Model Benchmarks & $0 / 1,000 MAU Cost Proof", "Penanda Aras Model & Bukti Kos $0 / 1,000 MAU")}</h1>
+      <h1>{L(lang, "Model Benchmarks & $0 / 1,000 MAU Cost Estimate", "Penanda Aras Model & Bukti Kos $0 / 1,000 MAU")}</h1>
       <p className="lead">{L(lang, "Every number here comes from the public Kaggle Notebook (5-fold cross-validation) or is measured live in your browser.", "Setiap nombor di sini datang daripada Kaggle Notebook awam (pengesahan silang 5 lipatan) atau diukur secara langsung dalam pelayar anda.")}</p>
 
       <section className="card">
@@ -115,7 +115,7 @@ export default function Benchmarks() {
           <div className="table-wrap"><table>
             <thead><tr><th>{L(lang, "Scenario", "Senario")}</th><th>{L(lang, "Net funds / 1k MAU", "Dana bersih / 1k MAU")}</th><th>{L(lang, "PawPledge static browser ML", "ML pelayar statik PawPledge")}</th><th>{L(lang, "Transfer / 1k MAU", "Pemindahan / 1k MAU")}</th>{Object.keys(cost.architecture_b_api_vlm).map((k) => <th key={k}>API: {k}</th>)}</tr></thead>
             <tbody>{["low", "base", "high"].map((s) => (
-              <tr key={s}><td>{s}</td><td>${cost.funding[s].net_funds_usd_per_1000_mau.toFixed(2)}</td><td><strong>${cost.architecture_a_static_browser_ml[s].monthly_hosting_cost_usd.toFixed(2)}</strong></td><td>{cost.architecture_a_static_browser_ml[s].transfer_gb_per_1000_mau.toFixed(3)} GB</td>
+              <tr key={s}><td>{s}</td><td>${cost.funding[s].net_funds_usd_per_1000_mau.toFixed(2)}</td><td><strong>${cost.architecture_a_static_browser_ml[s].monthly_hosting_cost_usd.toFixed(2)}</strong></td><td>{(cost.architecture_a_static_browser_ml_phase2_measured ?? cost.architecture_a_static_browser_ml)[s].transfer_gb_per_1000_mau.toFixed(3)} GB</td>
                 {Object.entries(cost.architecture_b_api_vlm).map(([k, v]) => <td key={k}>${Number(v[`monthly_cost_per_1000_mau_${s}`]).toFixed(3)}</td>)}</tr>))}</tbody>
           </table></div>
         )}

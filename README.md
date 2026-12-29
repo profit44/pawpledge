@@ -16,7 +16,7 @@ PawPledge is a browser-ML fundraising app for the shelter pets that wait the lon
 
 | View | Purpose |
 |---|---|
-| **Sponsor a Long-Waiter** (home) | Ranks 50 attributed starter profiles by calibrated probability of waiting more than 100 days. Shows the main risk drivers and what-if profile improvements, includes a "Test a fresh profile" form with measured browser latency, and offers a simulated RM 5 / 15 / 30 sponsor checkout. |
+| **Sponsor a Long-Waiter** (home) | Ranks 50 attributed starter profiles by each profile's 5-fold held-out calibrated probability of waiting more than 100 days, because the deployed model was trained on those profiles. Shows the main risk drivers and what-if profile improvements, includes a "Test a fresh profile" form with measured browser latency, and offers a simulated RM 5 / 15 / 30 sponsor checkout. |
 | **Pledge Paws** | Lets users log daily pet care with a fresh photo or a built-in test photo. The browser computes a dHash and photo-quality checks and runs the anti-bot scorer. Verified logs trigger a simulated RM 2 sponsor match for the top long-waiter. A judge panel simulates bot attacks. |
 | **Photo Coach & Page Builder** | Runs Canvas diagnostics on any uploaded photo, gives coaching tips, and builds an adoption card and a printable care card with a simulated RM 9 premium pack. |
 | **Rescuer Dashboard** | Shows the priority queue, simulated funds per animal, what-if uplift, and a transparent ledger with CSV and JSON export. |

@@ -38,11 +38,15 @@ Proposed flow: the payer pays through a licensed Malaysian payment gateway, and 
 | LightGBM, tabular only | 0.770 | 0.560 | 0.161 | 2.45x |
 | **PawPledge (text plus calibration)** | **0.803** | **0.615** | **0.150** | **2.68x** |
 
-In practice, 73.0% of the animals in the model's top risk decile really did wait more than 100 days, compared with a 27.2% base rate. The text features carry 62.6% of the total split gain. The raw score before calibration reaches ROC AUC 0.804 and a 2.72x lift.
+In the starter data, 73.0% of the animals in the model's top risk decile had AdoptionSpeed = 4 (not adopted within 100 days), compared with a 27.2% base rate. A bootstrap 95% interval for that top-decile rate is 70.6% to 75.3%, and for the calibrated ROC AUC it is 0.796 to 0.811. Isotonic calibration creates ties, so the top-decile rate can range from 71.8% to 74.1% depending on how ties at the cutoff are broken; 73.0% uses a stable sort. The text features carry 62.6% of the total split gain. The raw score before calibration reaches ROC AUC 0.804 and a 2.72x lift.
 
 **Error analysis.** Dogs are ranked better than cats (AUC 0.830 vs 0.766). Calibration gaps stay within about 1.5 points across age groups. By state, Selangor (n = 8,522, gap +0.011) and Kuala Lumpur (n = 3,750, gap +0.008) are well calibrated. Johor is over-predicted by 4 points, and Pulau Pinang is under-predicted by 3 points. Sabah (n = 22), Sarawak (n = 13), Labuan (n = 3) and Kelantan (n = 14) are too small for reliable estimates.
 
 **What-if simulator.** Each suggestion edits the profile and re-scores it with the same model, so the change shown is the exact model difference. These are associations, not proven causal effects.
+
+**Starter profiles in the app.** The 50 profiles in the demo queue are rows from this training set. The deployed model, fitted on all 14,652 profiles, separates those same rows much more sharply than cross-validation: in-sample ROC AUC 0.993, and 99.7% of its in-sample top decile were long waits. The app therefore ranks the starter queue, the dashboard and the Pledge Paws priority by each profile's 5-fold out-of-fold score, and shows the deployed-model score only as a labelled in-sample comparison. A profile typed into "Test a fresh profile" is scored by the deployed model.
+
+**Repeated descriptions.** 1,179 of the 14,652 held-out rows share an identical description with a row in their training fold. Keeping identical descriptions inside one fold lowers the raw-score ROC AUC from 0.804 to 0.792 and the top-decile long-wait rate from 74.1% to 69.6%. Some repeats are short boilerplate such as "for adoption", so this is a sensitivity check, not proof that every repeat is the same animal.
 
 **Browser parity.** The TypeScript engine is a line-by-line port of a standard-library Python reference. It uses Python's Unicode rules for tokenisation, which are stored as a 6 KB table of differences. On all 500 reference rows, the largest absolute difference from LightGBM is 1.1e-9. The median inference time measured in headless Chrome is about 0.2 ms per profile, and a full recompute with what-ifs takes about 1 ms.
 
@@ -54,7 +58,7 @@ In practice, 73.0% of the animals in the model's top risk decile really did wait
 
 ## 4. Operating cost and margin
 
-The production build was measured in headless Chrome over gzip. A cold first visit to the home page transfers **810 KB**, made up of a 222 KB app shell including route prefetching, the 577 KB model and 11 KB of starter profiles. Later sessions only revalidate, which we assume costs about 1 KB.
+The production build was measured in headless Chrome over gzip. A cold first visit to the home page transfers **823,993 bytes** (805 KiB, 824 KB), made up of a 215 KiB app shell including route prefetching, the 577 KiB model and 12 KiB of starter profiles. Later sessions only revalidate, which we assume costs about 1 KB.
 
 | Scenario per 1,000 MAU | Net funds (assumed) | PawPledge hosting plus inference | API alternative (cheapest listed) |
 |---|---|---|---|
@@ -72,7 +76,7 @@ PawPledge never scrapes or queries PetFinder.my. The starter profiles come from 
 
 ## 6. Limitations
 
-- The model is trained on 2019 listings, so it needs re-validation on current data.
+- The model is trained on 2019 listings, so it needs re-validation on current data. It has not been tested on later shelter outcomes.
 - What-if effects are associational.
 - The anti-bot benchmark is synthetic.
 - Payments are simulated.

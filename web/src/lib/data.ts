@@ -9,6 +9,9 @@ export interface SamplePet extends PetProfile {
   historical_adoption_speed: string;
   historical_long_wait: number;
   reference_risk_calibrated: number;
+  /** 5-fold out-of-fold calibrated risk. Honest score for starter profiles, which the deployed model was trained on. */
+  held_out_risk_calibrated: number;
+  held_out_fold: number;
 }
 export interface SampleFile { attribution: string; n: number; samples: SamplePet[] }
 

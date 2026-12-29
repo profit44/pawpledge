@@ -346,6 +346,12 @@ def main(data_path, out_dir):
         json.dump({"note": "500 random starter rows; lgbm_* are LightGBM Python outputs of the exported final model (trained on the 8-bit-quantized SVD features)",
                    "inputs": inputs, "reference": ref}, fh, separators=(",", ":"), ensure_ascii=False)
     samples = build_samples(df, fb, X, artifact)
+    # Starter profiles are training rows. Store the 5-fold out-of-fold calibrated risk so the app
+    # can rank them without showing the deployed model's in-sample score.
+    for rec in samples:
+        i = int(rec["source_row"])
+        rec["held_out_risk_calibrated"] = float(oof["upgraded_selected"][i])
+        rec["held_out_fold"] = int(fold_id[i])
     with open(os.path.join(out_dir, "sample_pets.json"), "w") as fh:
         json.dump({
             "attribution": "Profiles are a subset of the PetFinder.my Adoption Prediction starter dataset (Kaggle, 2019), accessed via the public Hugging Face mirror multabench/core-img-cls-petfinder. Pet descriptions are reproduced as starter metadata for demo testing; no photos are included.",

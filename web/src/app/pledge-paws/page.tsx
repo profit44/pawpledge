@@ -6,7 +6,7 @@ import { loadAntiBot, loadPhotoModel, loadLongWaitModel, loadSamples, displayNam
 import { getState, setState, addLedger, useAppState } from "@/lib/store";
 import { analyzeBlob, coach, hammingHex, type CoachResult, type PhotoCoachModel } from "@/lib/ml/photoCoachEngine";
 import { scoreHistory, scoreSubmission, buildScenario, SIGNAL_LABELS, type AntiBotConfig, type CareEvent, type EventScore, type ScenarioId } from "@/lib/ml/antiBotEngine";
-import { predict, type LongWaitArtifact } from "@/lib/ml/longWaitEngine";
+import { type LongWaitArtifact } from "@/lib/ml/longWaitEngine";
 
 const ACTIONS = [
   ["walk", "Walk", "Bawa jalan"], ["feed", "Feed", "Beri makan"], ["vet", "Vet check", "Pemeriksaan vet"], ["play", "Play", "Bermain"],
@@ -143,7 +143,7 @@ export default function PledgePaws() {
 
   const queue = useMemo(() => {
     if (!lw || !samples.length) return [];
-    return samples.map((s) => ({ s, risk: predict(lw, s).risk_calibrated })).sort((a, b) => b.risk - a.risk);
+    return samples.map((s) => ({ s, risk: s.held_out_risk_calibrated })).sort((a, b) => b.risk - a.risk);
   }, [lw, samples]);
 
   const badges = useMemo(() => {

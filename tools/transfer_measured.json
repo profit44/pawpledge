@@ -1,14 +1,14 @@
 {
-  "measured_at": "2026-12-24T05:55:31.893Z",
+  "measured_at": "2026-12-29T06:06:31.189Z",
   "method": "Headless Chrome (CDP encodedDataLength) loading the Next.js static export served with gzip; cold cache, includes Next.js link prefetch of other routes.",
   "routes": {
     "/": {
-      "first_visit_wire_bytes": 829856,
-      "link_prefetch_bytes": 11630,
+      "first_visit_wire_bytes": 823993,
+      "link_prefetch_bytes": 11638,
       "files": [
         {
           "path": "/",
-          "wire": 4054,
+          "wire": 4160,
           "enc": "gzip"
         },
         {
@@ -32,18 +32,18 @@
           "enc": "gzip"
         },
         {
+          "path": "/_next/static/chunks/2k_zjk43pfi14.js",
+          "wire": 8903,
+          "enc": "gzip"
+        },
+        {
           "path": "/_next/static/chunks/turbopack-2lihmh2pdnr2x.js",
           "wire": 4377,
           "enc": "gzip"
         },
         {
-          "path": "/_next/static/chunks/3vohjcnkrn60g.js",
-          "wire": 8772,
-          "enc": "gzip"
-        },
-        {
-          "path": "/_next/static/chunks/0ddrgexfklagj.js",
-          "wire": 14318,
+          "path": "/_next/static/chunks/2pianc45mxiq1.js",
+          "wire": 14738,
           "enc": "gzip"
         },
         {
@@ -63,7 +63,7 @@
         },
         {
           "path": "/data/sample_pets.json",
-          "wire": 11515,
+          "wire": 12128,
           "enc": "gzip"
         },
         {
@@ -88,7 +88,7 @@
         },
         {
           "path": "/__next._tree.txt",
-          "wire": 363,
+          "wire": 362,
           "enc": "gzip"
         },
         {
@@ -98,12 +98,12 @@
         },
         {
           "path": "/photo-coach/__next._tree.txt",
-          "wire": 385,
+          "wire": 384,
           "enc": "gzip"
         },
         {
           "path": "/dashboard/__next._tree.txt",
-          "wire": 383,
+          "wire": 382,
           "enc": "gzip"
         },
         {
@@ -113,17 +113,17 @@
         },
         {
           "path": "/__next.__PAGE__.txt",
-          "wire": 1751,
+          "wire": 1755,
           "enc": "gzip"
         },
         {
           "path": "/pledge-paws/__next.pledge-paws.__PAGE__.txt",
-          "wire": 1800,
+          "wire": 1801,
           "enc": "gzip"
         },
         {
           "path": "/photo-coach/__next.photo-coach.__PAGE__.txt",
-          "wire": 1792,
+          "wire": 1794,
           "enc": "gzip"
         },
         {
@@ -133,43 +133,43 @@
         },
         {
           "path": "/dashboard/__next.dashboard.__PAGE__.txt",
-          "wire": 1795,
+          "wire": 1797,
           "enc": "gzip"
         },
         {
-          "path": "/_next/static/chunks/2zovztco5dn1q.js",
-          "wire": 18668,
+          "path": "/_next/static/chunks/40kf49wbdd1sq.js",
+          "wire": 11253,
           "enc": "gzip"
         },
         {
-          "path": "/_next/static/chunks/15gmrigiez4fl.js",
-          "wire": 8023,
+          "path": "/_next/static/chunks/1otz8dr2jzmu8.js",
+          "wire": 8027,
           "enc": "gzip"
         },
         {
           "path": "/benchmarks/__next.benchmarks.__PAGE__.txt",
-          "wire": 1798,
+          "wire": 1800,
           "enc": "gzip"
         },
         {
-          "path": "/_next/static/chunks/01gbnrqmwynxp.js",
-          "wire": 11619,
+          "path": "/_next/static/chunks/3_dz0mpmv4yuo.js",
+          "wire": 11871,
           "enc": "gzip"
         },
         {
-          "path": "/_next/static/chunks/0g7tectv_icst.js",
-          "wire": 11893,
+          "path": "/_next/static/chunks/2pv66zmlmwnj6.js",
+          "wire": 11911,
           "enc": "gzip"
         }
       ]
     },
     "/pledge-paws/": {
-      "first_visit_wire_bytes": 835517,
-      "link_prefetch_bytes": 11630,
+      "first_visit_wire_bytes": 829550,
+      "link_prefetch_bytes": 11638,
       "files": [
         {
           "path": "/pledge-paws/",
-          "wire": 4022,
+          "wire": 4024,
           "enc": "gzip"
         },
         {
@@ -198,18 +198,18 @@
           "enc": "gzip"
         },
         {
-          "path": "/_next/static/chunks/3vohjcnkrn60g.js",
-          "wire": 8772,
+          "path": "/_next/static/chunks/2k_zjk43pfi14.js",
+          "wire": 8903,
+          "enc": "gzip"
+        },
+        {
+          "path": "/_next/static/chunks/40kf49wbdd1sq.js",
+          "wire": 11253,
           "enc": "gzip"
         },
         {
           "path": "/_next/static/chunks/1w998bag4a2ul.js",
           "wire": 72471,
-          "enc": "gzip"
-        },
-        {
-          "path": "/_next/static/chunks/2zovztco5dn1q.js",
-          "wire": 18668,
           "enc": "gzip"
         },
         {
@@ -228,13 +228,13 @@
           "enc": "gzip"
         },
         {
-          "path": "/data/sample_pets.json",
-          "wire": 11515,
+          "path": "/icon.svg",
+          "wire": 436,
           "enc": "gzip"
         },
         {
-          "path": "/icon.svg",
-          "wire": 436,
+          "path": "/data/sample_pets.json",
+          "wire": 12128,
           "enc": "gzip"
         },
         {
@@ -259,7 +259,7 @@
         },
         {
           "path": "/__next._tree.txt",
-          "wire": 363,
+          "wire": 362,
           "enc": "gzip"
         },
         {
@@ -269,12 +269,12 @@
         },
         {
           "path": "/photo-coach/__next._tree.txt",
-          "wire": 385,
+          "wire": 384,
           "enc": "gzip"
         },
         {
           "path": "/dashboard/__next._tree.txt",
-          "wire": 383,
+          "wire": 382,
           "enc": "gzip"
         },
         {
@@ -284,17 +284,17 @@
         },
         {
           "path": "/__next.__PAGE__.txt",
-          "wire": 1751,
+          "wire": 1755,
           "enc": "gzip"
         },
         {
           "path": "/pledge-paws/__next.pledge-paws.__PAGE__.txt",
-          "wire": 1800,
+          "wire": 1801,
           "enc": "gzip"
         },
         {
           "path": "/photo-coach/__next.photo-coach.__PAGE__.txt",
-          "wire": 1792,
+          "wire": 1794,
           "enc": "gzip"
         },
         {
@@ -304,43 +304,43 @@
         },
         {
           "path": "/dashboard/__next.dashboard.__PAGE__.txt",
-          "wire": 1795,
+          "wire": 1797,
           "enc": "gzip"
         },
         {
-          "path": "/_next/static/chunks/0ddrgexfklagj.js",
-          "wire": 14318,
+          "path": "/_next/static/chunks/2pianc45mxiq1.js",
+          "wire": 14738,
           "enc": "gzip"
         },
         {
-          "path": "/_next/static/chunks/15gmrigiez4fl.js",
-          "wire": 8023,
+          "path": "/_next/static/chunks/1otz8dr2jzmu8.js",
+          "wire": 8027,
           "enc": "gzip"
         },
         {
           "path": "/benchmarks/__next.benchmarks.__PAGE__.txt",
-          "wire": 1798,
+          "wire": 1800,
           "enc": "gzip"
         },
         {
-          "path": "/_next/static/chunks/01gbnrqmwynxp.js",
-          "wire": 11619,
+          "path": "/_next/static/chunks/3_dz0mpmv4yuo.js",
+          "wire": 11871,
           "enc": "gzip"
         },
         {
-          "path": "/_next/static/chunks/0g7tectv_icst.js",
-          "wire": 11893,
+          "path": "/_next/static/chunks/2pv66zmlmwnj6.js",
+          "wire": 11911,
           "enc": "gzip"
         }
       ]
     },
     "/photo-coach/": {
-      "first_visit_wire_bytes": 231198,
-      "link_prefetch_bytes": 11630,
+      "first_visit_wire_bytes": 224615,
+      "link_prefetch_bytes": 11638,
       "files": [
         {
           "path": "/photo-coach/",
-          "wire": 4130,
+          "wire": 4129,
           "enc": "gzip"
         },
         {
@@ -369,13 +369,13 @@
           "enc": "gzip"
         },
         {
-          "path": "/_next/static/chunks/15gmrigiez4fl.js",
-          "wire": 8023,
+          "path": "/_next/static/chunks/2k_zjk43pfi14.js",
+          "wire": 8903,
           "enc": "gzip"
         },
         {
-          "path": "/_next/static/chunks/3vohjcnkrn60g.js",
-          "wire": 8772,
+          "path": "/_next/static/chunks/1otz8dr2jzmu8.js",
+          "wire": 8027,
           "enc": "gzip"
         },
         {
@@ -384,13 +384,13 @@
           "enc": "gzip"
         },
         {
-          "path": "/icon.svg",
-          "wire": 436,
+          "path": "/data/photo_coach_model.json",
+          "wire": 4045,
           "enc": "gzip"
         },
         {
-          "path": "/data/photo_coach_model.json",
-          "wire": 4045,
+          "path": "/icon.svg",
+          "wire": 436,
           "enc": "gzip"
         },
         {
@@ -415,7 +415,7 @@
         },
         {
           "path": "/__next._tree.txt",
-          "wire": 363,
+          "wire": 362,
           "enc": "gzip"
         },
         {
@@ -425,12 +425,12 @@
         },
         {
           "path": "/photo-coach/__next._tree.txt",
-          "wire": 385,
+          "wire": 384,
           "enc": "gzip"
         },
         {
           "path": "/dashboard/__next._tree.txt",
-          "wire": 383,
+          "wire": 382,
           "enc": "gzip"
         },
         {
@@ -440,17 +440,17 @@
         },
         {
           "path": "/__next.__PAGE__.txt",
-          "wire": 1751,
+          "wire": 1755,
           "enc": "gzip"
         },
         {
           "path": "/pledge-paws/__next.pledge-paws.__PAGE__.txt",
-          "wire": 1800,
+          "wire": 1801,
           "enc": "gzip"
         },
         {
           "path": "/photo-coach/__next.photo-coach.__PAGE__.txt",
-          "wire": 1792,
+          "wire": 1794,
           "enc": "gzip"
         },
         {
@@ -459,44 +459,44 @@
           "enc": "gzip"
         },
         {
-          "path": "/_next/static/chunks/0ddrgexfklagj.js",
-          "wire": 14318,
+          "path": "/_next/static/chunks/2pianc45mxiq1.js",
+          "wire": 14738,
           "enc": "gzip"
         },
         {
           "path": "/dashboard/__next.dashboard.__PAGE__.txt",
-          "wire": 1795,
+          "wire": 1797,
+          "enc": "gzip"
+        },
+        {
+          "path": "/_next/static/chunks/40kf49wbdd1sq.js",
+          "wire": 11253,
           "enc": "gzip"
         },
         {
           "path": "/benchmarks/__next.benchmarks.__PAGE__.txt",
-          "wire": 1798,
+          "wire": 1800,
           "enc": "gzip"
         },
         {
-          "path": "/_next/static/chunks/2zovztco5dn1q.js",
-          "wire": 18668,
+          "path": "/_next/static/chunks/3_dz0mpmv4yuo.js",
+          "wire": 11871,
           "enc": "gzip"
         },
         {
-          "path": "/_next/static/chunks/01gbnrqmwynxp.js",
-          "wire": 11619,
-          "enc": "gzip"
-        },
-        {
-          "path": "/_next/static/chunks/0g7tectv_icst.js",
-          "wire": 11893,
+          "path": "/_next/static/chunks/2pv66zmlmwnj6.js",
+          "wire": 11911,
           "enc": "gzip"
         }
       ]
     },
     "/dashboard/": {
-      "first_visit_wire_bytes": 829394,
-      "link_prefetch_bytes": 11630,
+      "first_visit_wire_bytes": 823552,
+      "link_prefetch_bytes": 11638,
       "files": [
         {
           "path": "/dashboard/",
-          "wire": 3592,
+          "wire": 3719,
           "enc": "gzip"
         },
         {
@@ -525,13 +525,13 @@
           "enc": "gzip"
         },
         {
-          "path": "/_next/static/chunks/3vohjcnkrn60g.js",
-          "wire": 8772,
+          "path": "/_next/static/chunks/2k_zjk43pfi14.js",
+          "wire": 8903,
           "enc": "gzip"
         },
         {
-          "path": "/_next/static/chunks/01gbnrqmwynxp.js",
-          "wire": 11619,
+          "path": "/_next/static/chunks/3_dz0mpmv4yuo.js",
+          "wire": 11871,
           "enc": "gzip"
         },
         {
@@ -546,12 +546,7 @@
         },
         {
           "path": "/data/sample_pets.json",
-          "wire": 11515,
-          "enc": "gzip"
-        },
-        {
-          "path": "/icon.svg",
-          "wire": 436,
+          "wire": 12128,
           "enc": "gzip"
         },
         {
@@ -565,18 +560,23 @@
           "enc": "gzip"
         },
         {
-          "path": "/dashboard/",
-          "wire": 199,
-          "enc": "gzip"
-        },
-        {
           "path": "/photo-coach/",
           "wire": 199,
           "enc": "gzip"
         },
         {
+          "path": "/dashboard/",
+          "wire": 199,
+          "enc": "gzip"
+        },
+        {
+          "path": "/icon.svg",
+          "wire": 436,
+          "enc": "gzip"
+        },
+        {
           "path": "/__next._tree.txt",
-          "wire": 363,
+          "wire": 362,
           "enc": "gzip"
         },
         {
@@ -585,13 +585,13 @@
           "enc": "gzip"
         },
         {
-          "path": "/dashboard/__next._tree.txt",
-          "wire": 383,
+          "path": "/photo-coach/__next._tree.txt",
+          "wire": 384,
           "enc": "gzip"
         },
         {
-          "path": "/photo-coach/__next._tree.txt",
-          "wire": 385,
+          "path": "/dashboard/__next._tree.txt",
+          "wire": 382,
           "enc": "gzip"
         },
         {
@@ -601,7 +601,17 @@
         },
         {
           "path": "/__next.__PAGE__.txt",
-          "wire": 1751,
+          "wire": 1755,
+          "enc": "gzip"
+        },
+        {
+          "path": "/pledge-paws/__next.pledge-paws.__PAGE__.txt",
+          "wire": 1801,
+          "enc": "gzip"
+        },
+        {
+          "path": "/photo-coach/__next.photo-coach.__PAGE__.txt",
+          "wire": 1794,
           "enc": "gzip"
         },
         {
@@ -610,54 +620,44 @@
           "enc": "gzip"
         },
         {
-          "path": "/pledge-paws/__next.pledge-paws.__PAGE__.txt",
-          "wire": 1800,
-          "enc": "gzip"
-        },
-        {
-          "path": "/photo-coach/__next.photo-coach.__PAGE__.txt",
-          "wire": 1792,
+          "path": "/_next/static/chunks/2pianc45mxiq1.js",
+          "wire": 14738,
           "enc": "gzip"
         },
         {
           "path": "/dashboard/__next.dashboard.__PAGE__.txt",
-          "wire": 1795,
+          "wire": 1797,
+          "enc": "gzip"
+        },
+        {
+          "path": "/_next/static/chunks/40kf49wbdd1sq.js",
+          "wire": 11253,
+          "enc": "gzip"
+        },
+        {
+          "path": "/_next/static/chunks/1otz8dr2jzmu8.js",
+          "wire": 8027,
           "enc": "gzip"
         },
         {
           "path": "/benchmarks/__next.benchmarks.__PAGE__.txt",
-          "wire": 1798,
+          "wire": 1800,
           "enc": "gzip"
         },
         {
-          "path": "/_next/static/chunks/0ddrgexfklagj.js",
-          "wire": 14318,
-          "enc": "gzip"
-        },
-        {
-          "path": "/_next/static/chunks/15gmrigiez4fl.js",
-          "wire": 8023,
-          "enc": "gzip"
-        },
-        {
-          "path": "/_next/static/chunks/2zovztco5dn1q.js",
-          "wire": 18668,
-          "enc": "gzip"
-        },
-        {
-          "path": "/_next/static/chunks/0g7tectv_icst.js",
-          "wire": 11893,
+          "path": "/_next/static/chunks/2pv66zmlmwnj6.js",
+          "wire": 11911,
           "enc": "gzip"
         }
       ]
     },
     "/benchmarks/": {
-      "first_visit_wire_bytes": 1846868,
-      "link_prefetch_bytes": 11630,
+      "first_visit_wire_bytes": 1840901,
+      "link_prefetch_bytes": 11638,
       "files": [
         {
           "path": "/benchmarks/",
-          "wire": 4043,
+          "wire": 4046,
           "enc": "gzip"
         },
         {
@@ -681,23 +681,18 @@
           "enc": "gzip"
         },
         {
+          "path": "/_next/static/chunks/2k_zjk43pfi14.js",
+          "wire": 8903,
+          "enc": "gzip"
+        },
+        {
           "path": "/_next/static/chunks/turbopack-2lihmh2pdnr2x.js",
           "wire": 4377,
           "enc": "gzip"
         },
         {
-          "path": "/_next/static/chunks/3vohjcnkrn60g.js",
-          "wire": 8772,
-          "enc": "gzip"
-        },
-        {
-          "path": "/_next/static/chunks/0g7tectv_icst.js",
-          "wire": 11893,
-          "enc": "gzip"
-        },
-        {
-          "path": "/_next/static/chunks/1w998bag4a2ul.js",
-          "wire": 72471,
+          "path": "/_next/static/chunks/2pv66zmlmwnj6.js",
+          "wire": 11911,
           "enc": "gzip"
         },
         {
@@ -721,8 +716,8 @@
           "enc": "identity"
         },
         {
-          "path": "/icon.svg",
-          "wire": 436,
+          "path": "/_next/static/chunks/1w998bag4a2ul.js",
+          "wire": 72471,
           "enc": "gzip"
         },
         {
@@ -742,12 +737,17 @@
         },
         {
           "path": "/data/cost_margin.json",
-          "wire": 2659,
+          "wire": 2658,
           "enc": "gzip"
         },
         {
           "path": "/data/antibot_config.json",
           "wire": 1648,
+          "enc": "gzip"
+        },
+        {
+          "path": "/icon.svg",
+          "wire": 436,
           "enc": "gzip"
         },
         {
@@ -777,12 +777,12 @@
         },
         {
           "path": "/data/sample_pets.json",
-          "wire": 11515,
+          "wire": 12128,
           "enc": "gzip"
         },
         {
           "path": "/__next._tree.txt",
-          "wire": 363,
+          "wire": 362,
           "enc": "gzip"
         },
         {
@@ -792,12 +792,12 @@
         },
         {
           "path": "/photo-coach/__next._tree.txt",
-          "wire": 385,
+          "wire": 384,
           "enc": "gzip"
         },
         {
           "path": "/dashboard/__next._tree.txt",
-          "wire": 383,
+          "wire": 382,
           "enc": "gzip"
         },
         {
@@ -807,17 +807,17 @@
         },
         {
           "path": "/__next.__PAGE__.txt",
-          "wire": 1751,
+          "wire": 1755,
           "enc": "gzip"
         },
         {
           "path": "/pledge-paws/__next.pledge-paws.__PAGE__.txt",
-          "wire": 1800,
+          "wire": 1801,
           "enc": "gzip"
         },
         {
           "path": "/photo-coach/__next.photo-coach.__PAGE__.txt",
-          "wire": 1792,
+          "wire": 1794,
           "enc": "gzip"
         },
         {
@@ -827,32 +827,32 @@
         },
         {
           "path": "/dashboard/__next.dashboard.__PAGE__.txt",
-          "wire": 1795,
+          "wire": 1797,
           "enc": "gzip"
         },
         {
-          "path": "/_next/static/chunks/0ddrgexfklagj.js",
-          "wire": 14318,
+          "path": "/_next/static/chunks/2pianc45mxiq1.js",
+          "wire": 14738,
           "enc": "gzip"
         },
         {
-          "path": "/_next/static/chunks/2zovztco5dn1q.js",
-          "wire": 18668,
+          "path": "/_next/static/chunks/40kf49wbdd1sq.js",
+          "wire": 11253,
+          "enc": "gzip"
+        },
+        {
+          "path": "/_next/static/chunks/1otz8dr2jzmu8.js",
+          "wire": 8027,
           "enc": "gzip"
         },
         {
           "path": "/benchmarks/__next.benchmarks.__PAGE__.txt",
-          "wire": 1798,
+          "wire": 1800,
           "enc": "gzip"
         },
         {
-          "path": "/_next/static/chunks/15gmrigiez4fl.js",
-          "wire": 8023,
-          "enc": "gzip"
-        },
-        {
-          "path": "/_next/static/chunks/01gbnrqmwynxp.js",
-          "wire": 11619,
+          "path": "/_next/static/chunks/3_dz0mpmv4yuo.js",
+          "wire": 11871,
           "enc": "gzip"
         }
       ]

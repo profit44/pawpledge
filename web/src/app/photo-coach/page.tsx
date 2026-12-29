@@ -83,7 +83,7 @@ export default function PhotoCoachPage() {
             onDrop={(e) => { e.preventDefault(); setOver(false); const f = e.dataTransfer.files?.[0]; if (f) handle(f); }} onClick={() => inputRef.current?.click()} role="button" tabIndex={0}>
             {preview ? <img src={preview} alt="Uploaded pet" className="preview" /> : <span>{L(lang, "Drag & drop a photo here, or click to choose", "Seret & lepas foto di sini, atau klik untuk pilih")}</span>}
           </div>
-          <input ref={inputRef} type="file" accept="image/*" style={{ display: "none" }} onChange={(e) => { const f = e.target.files?.[0]; if (f) handle(f); }} />
+          <input ref={inputRef} type="file" accept="image/*" aria-label="Upload a pet photo" style={{ display: "none" }} onChange={(e) => { const f = e.target.files?.[0]; if (f) handle(f); }} />
           <div className="row" style={{ marginTop: 8 }}>
             <span className="tiny muted">{L(lang, "Or try an illustrated demo:", "Atau cuba demo ilustrasi:")}</span>
             <button className="btn sm" onClick={async () => handle(await demoPhoto("sharp"))}>{L(lang, "Sharp demo", "Demo tajam")}</button>
@@ -121,10 +121,10 @@ export default function PhotoCoachPage() {
         <section className="card">
           <h2>{L(lang, "Rescuer Adoption Page Builder", "Pembina Halaman Pengambilan Penyelamat")}</h2>
           <div className="form-grid no-print">
-            <div><label>{L(lang, "Pet name", "Nama haiwan")}</label><input value={petName} onChange={(e) => setPetName(e.target.value)} /></div>
-            <div><label>{L(lang, "Species", "Spesies")}</label><select value={species} onChange={(e) => setSpecies(e.target.value)}><option value="Cat">{L(lang, "Cat", "Kucing")}</option><option value="Dog">{L(lang, "Dog", "Anjing")}</option></select></div>
-            <div className="full"><label>{L(lang, "Story", "Cerita")}</label><textarea value={story} onChange={(e) => setStory(e.target.value)} /></div>
-            <div className="full"><label>{L(lang, "Contact line", "Baris hubungan")}</label><input value={contact} onChange={(e) => setContact(e.target.value)} /></div>
+            <div><label>{L(lang, "Pet name", "Nama haiwan")}<input value={petName} onChange={(e) => setPetName(e.target.value)} /></label></div>
+            <div><label>{L(lang, "Species", "Spesies")}<select value={species} onChange={(e) => setSpecies(e.target.value)}><option value="Cat">{L(lang, "Cat", "Kucing")}</option><option value="Dog">{L(lang, "Dog", "Anjing")}</option></select></label></div>
+            <div className="full"><label>{L(lang, "Story", "Cerita")}<textarea value={story} onChange={(e) => setStory(e.target.value)} /></label></div>
+            <div className="full"><label>{L(lang, "Contact line", "Baris hubungan")}<input value={contact} onChange={(e) => setContact(e.target.value)} /></label></div>
           </div>
           <div className="adoption-card" style={{ marginTop: 12 }} data-testid="adoption-card">
             <div className="cover">{preview ? <img src={preview} alt={petName} /> : <PetBadge species={species} seed={1} size={140} />}</div>

@@ -1,0 +1,41 @@
+{
+ "note": "Sensitivity checks computed on artifacts/long_wait_oof.csv and the deployed model. Not a replacement for the primary 5-fold metrics.",
+ "bootstrap": {
+  "method": "1000 row bootstrap resamples of pooled out-of-fold predictions, seed 0",
+  "upgraded_selected_roc_auc_ci95": [
+   0.7955,
+   0.8109
+  ],
+  "upgraded_selected_top10_rate_ci95": [
+   0.7065,
+   0.7529
+  ]
+ },
+ "isotonic_top10_tie_range": {
+  "reported_stable_sort": 0.7296928327645051,
+  "worst_tie_break": 0.7180887372013652,
+  "best_tie_break": 0.7406143344709898,
+  "rows_tied_at_cutoff": 88,
+  "rows_needed_from_tie": 33
+ },
+ "description_grouped_cv": {
+  "method": "StratifiedGroupKFold, groups = identical stripped lowercase descriptions longer than 3 characters; shorter descriptions are unique groups. Raw upgraded LightGBM, same hyperparameters.",
+  "random_stratified_raw_roc_auc": 0.8042944415457105,
+  "grouped_raw_roc_auc": 0.7922283081519931,
+  "random_stratified_raw_top10_rate": 0.7406143344709898,
+  "grouped_raw_top10_rate": 0.6962457337883959,
+  "held_out_rows_sharing_description_with_train_under_random_cv": 1179
+ },
+ "deployed_in_sample": {
+  "deployed_in_sample_raw_auc": 0.9928760787431692,
+  "deployed_in_sample_cal_auc": 0.9926730261879916,
+  "deployed_in_sample_cal_brier": 0.06197300722357065,
+  "deployed_in_sample_top10": 0.9965870307167235,
+  "oof_raw_auc": 0.8042944415457105,
+  "oof_cal_auc": 0.8034317034730598,
+  "oof_cal_brier": 0.15022375150772835,
+  "oof_top10": 0.7296928327645051,
+  "mean_abs_cal_diff_deployed_vs_oof": 0.11606434961842851,
+  "corr_cal": 0.8125732502808031
+ }
+}

@@ -267,7 +267,9 @@ md('''
 - Error analysis shows weaker ranking for cats than dogs, and several states have too few profiles for reliable estimates.
 - The 12 Pawpularity attributes have negligible predictive power; photo coaching is directional.
 - Anti-bot results are from a synthetic benchmark; real traffic will differ and thresholds must be re-validated with human play-test logs.
-- Cost and funds figures are scenario estimates; the app-shell size is an assumption until the Phase 2 build is measured.
+- Cost and funds figures are scenario estimates. The production build's cold first visit was later measured at 823,993 gzip bytes (805 KiB) on the rebuilt static export.
+- The deployed model is fitted on all starter profiles, so its scores on those same profiles are in-sample (ROC AUC 0.993) and are not the cross-validated performance (ROC AUC 0.803). The app ranks starter profiles by their out-of-fold scores.
+- Identical descriptions can cross random folds. A description-grouped sensitivity check lowers raw ROC AUC from 0.804 to 0.792.
 ''')
 
 nb["cells"] = cells

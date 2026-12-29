@@ -5,7 +5,7 @@ import { RiskBadge } from "@/components/RiskBits";
 import { useLang, L } from "@/lib/i18n";
 import { loadLongWaitModel, loadSamples, displayName, type SamplePet } from "@/lib/data";
 import { useAppState, fundsByPet, resetState, type LedgerEntry } from "@/lib/store";
-import { predict, whatIf, type LongWaitArtifact } from "@/lib/ml/longWaitEngine";
+import { whatIf, type LongWaitArtifact } from "@/lib/ml/longWaitEngine";
 
 function download(name: string, content: string, type: string) {
   const url = URL.createObjectURL(new Blob([content], { type }));
@@ -26,7 +26,7 @@ export default function Dashboard() {
     if (!model) return [];
     const funds = fundsByPet(app.ledger);
     return samples.map((s) => {
-      const risk = predict(model, s).risk_calibrated;
+      const risk = s.held_out_risk_calibrated;
       const wi = whatIf(model, s).filter((w) => w.delta < -0.002);
       return { s, risk, funds: funds[s.sample_id] ?? 0, best: wi[0] ?? null };
     }).sort((a, b) => b.risk - a.risk);
@@ -55,6 +55,7 @@ export default function Dashboard() {
 
       <section className="card">
         <h2>{L(lang, "Long-wait priority queue & what-if uplift", "Barisan keutamaan menunggu lama & peningkatan bagaimana-jika")}</h2>
+        <p className="tiny muted">{L(lang, "Risk is the 5-fold held-out score for each starter profile. The deployed model was trained on these profiles, so its own score on them is in-sample. What-if changes are deployed-model differences, not proven causal effects.", "Risiko ialah skor tertahan 5 lipatan bagi setiap profil permulaan. Model yang digunakan dilatih pada profil ini, jadi skornya sendiri di sini ialah skor dalam sampel. Perubahan bagaimana-jika ialah perbezaan model, bukan kesan sebab yang terbukti.")}</p>
         <div className="table-wrap">
           <table>
             <thead><tr><th>#</th><th></th><th>{L(lang, "Pet", "Haiwan")}</th><th>{L(lang, "State", "Negeri")}</th><th>{L(lang, "Risk", "Risiko")}</th><th>{L(lang, "Simulated funds", "Dana simulasi")}</th><th>{L(lang, "Best what-if", "Bagaimana-jika terbaik")}</th></tr></thead>
